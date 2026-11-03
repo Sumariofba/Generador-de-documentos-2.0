@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generador Automático de Notas Sumariales PAR</title>
 
+<!-- ==========================================================================
+     SECCIÓN CSS: 1. ESTILOS DE TEMA, RESETS Y VARIABLES GLOBAL
+     ========================================================================== -->
 <style>
-/* ==========================================================================
-   1. VARIABLES DE TEMA Y RESETS
-   ========================================================================== */
 :root {
   --primary: #0284c7;
   --primary-dark: #0369a1;
@@ -37,7 +37,7 @@ body {
 }
 
 /* ==========================================================================
-   2. MENÚ LATERAL IZQUIERDO (SIDEBAR)
+   SECCIÓN CSS: 2. MENÚ LATERAL IZQUIERDO (SIDEBAR)
    ========================================================================== */
 .sidebar {
   width: var(--sidebar-width);
@@ -123,7 +123,7 @@ body {
 }
 
 /* ==========================================================================
-   3. CONTENEDOR PRINCIPAL Y VISTAS
+   SECCIÓN CSS: 3. CONTENEDOR PRINCIPAL Y VISTAS
    ========================================================================== */
 .app-container {
   display: flex;
@@ -145,7 +145,7 @@ body {
 }
 
 /* ==========================================================================
-   4. VISTA CARGA DE DATOS (ACORDEÓN Y FORMULARIOS)
+   SECCIÓN CSS: 4. VISTA CARGA DE DATOS (FORMULARIOS Y MULTI-PERSONAS)
    ========================================================================== */
 #view-carga_datos {
   width: 100%;
@@ -158,6 +158,7 @@ body {
   display: flex;
   gap: 10px;
   margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .accordion-container {
@@ -182,7 +183,7 @@ body {
   color: #0f172a;
   font-weight: 800;
   font-size: 0.85rem;
-  padding: 12px 16px;
+  padding: 10px 16px;
   text-transform: uppercase;
   border-bottom: 2px solid var(--primary);
   display: flex;
@@ -194,6 +195,12 @@ body {
 
 .sheet-card-header:hover {
   background-color: #cbd5e1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .toggle-icon {
@@ -222,11 +229,18 @@ body {
 .sheet-row-single {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
   padding: 8px 12px;
   border-radius: 4px;
+  position: relative;
+}
+
+.sheet-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .sheet-row-single label {
@@ -234,6 +248,13 @@ body {
   font-weight: 800;
   color: #475569;
   text-transform: uppercase;
+}
+
+.input-group-custom {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
 }
 
 .sheet-row-single input, 
@@ -247,13 +268,70 @@ body {
   width: 100%;
 }
 
-.sheet-row-single textarea {
-  min-height: 90px;
-  resize: vertical;
+.btn-clear-field {
+  background: #cbd5e1;
+  color: #334155;
+  border: none;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-clear-field:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-clear-section {
+  background: #e2e8f0;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-clear-section:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* Tarjetas de Personas para Multi-Registro */
+.multi-person-container {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.person-card-item {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.person-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+}
+
+.person-card-title {
+  font-weight: bold;
+  color: var(--primary-dark);
 }
 
 /* ==========================================================================
-   5. BOTONES GENERALES
+   SECCIÓN CSS: 5. BOTONES Y UTILIDADES
    ========================================================================== */
 .btn {
   border: none;
@@ -283,6 +361,29 @@ body {
   background-color: #475569;
 }
 
+.btn-danger {
+  background-color: #ef4444;
+  color: white;
+}
+.btn-danger:hover {
+  background-color: #dc2626;
+}
+
+.btn-add-custom {
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-add-custom:hover {
+  background: #0369a1;
+}
+
 .btn-print { background-color: #475569; color: white; }
 .btn-print:hover { background-color: #334155; }
 .btn-word { background-color: #0284c7; color: white; }
@@ -302,7 +403,6 @@ body {
   background-color: #dc2626;
 }
 
-/* Estilos para campos auto-ajustables de los nuevos bloques */
 .inline-input-auto {
   display: inline-block;
   min-width: 35px;
@@ -320,7 +420,7 @@ body {
 }
 
 /* ==========================================================================
-   6. VISTA DOCUMENTOS / PREVISUALIZACIÓN A4 CON MÁRGENES REFLEJADOS
+   SECCIÓN CSS: 6. VISTA PREVISUALIZACIÓN Y FORMATO A4 REFLEJADO
    ========================================================================== */
 #view-resto-solapas {
   width: 100%;
@@ -374,7 +474,7 @@ body {
   width: 100%;
 }
 
-/* FORMATO A4 CON MÁRGENES SIMÉTRICOS / REFLEJADOS */
+/* FORMATO A4 CON MÁRGENES REFLEJADOS */
 .a4-page {
   background: white;
   width: 210mm;
@@ -392,7 +492,6 @@ body {
   overflow: hidden;
 }
 
-/* MÁRGENES REFLEJADOS EN PANTALLA E IMPRESIÓN */
 .a4-page.odd-page { padding: 5cm 1.5cm 2.5cm 4cm !important; }
 .a4-page.even-page { padding: 5cm 4cm 2.5cm 1.5cm !important; }
 
@@ -425,7 +524,7 @@ body {
 .sangria-cero { margin-bottom: 1em; text-align: justify; text-indent: 0cm !important; }
 
 /* ==========================================================================
-   7. COMPONENTES INTERNOS DE DOCUMENTOS
+   SECCIÓN CSS: 7. COMPONENTES INTERNOS DE DOCUMENTOS
    ========================================================================== */
 .caratula-page-body {
   display: flex;
@@ -590,7 +689,7 @@ body {
 }
 
 /* ==========================================================================
-   8. REGLAS DE IMPRESIÓN CON MÁRGENES REFLEJADOS
+   SECCIÓN CSS: 8. REGLAS DE IMPRESIÓN CON MÁRGENES REFLEJADOS
    ========================================================================== */
 @media print {
   @page {
@@ -598,7 +697,6 @@ body {
     margin: 0;
   }
 
-  /* Ocultar UI */
   .sidebar, 
   .card-title, 
   .actions-bar, 
@@ -620,7 +718,10 @@ body {
   .croquis-controls, 
   .foto-placeholder-hint, 
   .btn-foto-upload, 
-  .page-break-indicator { 
+  .page-break-indicator,
+  .btn-clear-field,
+  .btn-clear-section,
+  .btn-add-custom { 
     display: none !important; 
   }
 
@@ -714,21 +815,21 @@ body {
 <body> 
 
 <!-- ==========================================================================
-     BLOQUE: MENÚ LATERAL IZQUIERDO (SIDEBAR)
+     SECCIÓN HTML: 1. ESTRUCTURA DEL MENÚ LATERAL IZQUIERDO (SIDEBAR)
      ========================================================================== -->
 <aside class="sidebar"> 
   <div class="sidebar-header"> 
     <div class="sidebar-title">GENERADOR DE NOTAS PAR</div> 
   </div> 
 
-  <!-- SECCIÓN 1 -->
+  <!-- Menú Sección 1: Formulario General -->
   <div class="menu-section">
     <ul class="nav-list-sidebar"> 
       <li class="nav-item-sidebar active" data-tab="tab-carga_datos">📝 Carga de Datos</li> 
     </ul>
   </div>
 
-  <!-- SECCIÓN 2 -->
+  <!-- Menú Sección 2: Primeras Diligencias Administrativas -->
   <div class="menu-section">
     <div class="menu-section-title">📂 Primeras diligencias Administrativas</div>
     <ul class="nav-list-sidebar"> 
@@ -739,15 +840,15 @@ body {
       <li class="nav-item-sidebar" data-tab="tab-recepcion">📄 Dto. de Recepción</li> 
       <li class="nav-item-sidebar" data-tab="tab-parte_escrito">📄 Parte Escrito</li> 
       <li class="nav-item-sidebar" data-tab="tab-corre_agregado">📄 Dto. Corre Agregado</li> 
-      <li class="nav-item-sidebar" data-tab="tab-cfyp">📄 Concepto Funcional y Personal (CFYP)</li> 
-      <li class="nav-item-sidebar" data-tab="tab-tdh">📄 Informe de Tipos, días y horarios (T.D.H.)</li> 
+      <li class="nav-item-sidebar" data-tab="tab-cfyp">📄 CFYP</li> 
+      <li class="nav-item-sidebar" data-tab="tab-tdh">📄 TDH</li> 
       <li class="nav-item-sidebar" data-tab="tab-col_div">📄 Col. Divisiones</li> 
-      <li class="nav-item-sidebar" data-tab="tab-lep">📄 Star. Legajo Electrónico Personal (L.E.P.)</li> 
+      <li class="nav-item-sidebar" data-tab="tab-lep">📄 Star. LEP</li> 
       <li class="nav-item-sidebar" data-tab="tab-col_ipp">📄 Star. PP</li> 
-      <li class="nav-item-sidebar" data-tab="tab-cautelares">📄 Star. Informe de medidas Cautelares</li> 
+      <li class="nav-item-sidebar" data-tab="tab-cautelares">📄 Star. Cautelares</li> 
       <li class="nav-item-sidebar" data-tab="tab-anmac">📄 Star. Inf. Repar</li> 
       <li class="nav-item-sidebar" data-tab="tab-col_cria">📄 Star. Inf. CMYF</li> 
-      <li class="nav-item-sidebar" data-tab="tab-star_jmd">📄 Stud. Junta Medica Departamental (J.M.D.)</li> 
+      <li class="nav-item-sidebar" data-tab="tab-star_jmd">📄 STAR. JMD</li> 
       <li class="nav-item-sidebar" data-tab="tab-star_valor_arancelario">📄 STAR VALOR ARANCELARIO REPOSICIÓN</li> 
       <li class="nav-item-sidebar" data-tab="tab-star_historial_avl">📄 STAR. INF. HISTORIAL DE AVL</li> 
       <li class="nav-item-sidebar" data-tab="tab-inf_seguimiento_comportamiento">📄 INF. SEGUIMIENTO Y COMPORTAMIENTO</li> 
@@ -759,26 +860,26 @@ body {
     </ul>
   </div>
 
-  <!-- SECCIÓN 3 -->
+  <!-- Menú Sección 3: Diligencias Auto de Imputación -->
   <div class="menu-section">
     <div class="menu-section-title">⚖️ Diligencias Administrativas Auto de Imputación</div>
     <ul class="nav-list-sidebar"> 
-      <li class="nav-item-sidebar" data-tab="tab-auto_imputacion">📄 Auto de imputación</li> 
-      <li class="nav-item-sidebar" data-tab="tab-acta_not_auto_imputacion">📄 Acta de Notifición de Auto de imputación</li> 
-      <li class="nav-item-sidebar" data-tab="tab-stud_procedimiento_abreviado">📄 Stud. de Procedimiento Abreviado</li> 
-      <li class="nav-item-sidebar" data-tab="tab-acta_acuerdo_procedimiento_abreviado">📄 Acto de acuerdo de Procedimiento Abreviado</li> 
-      <li class="nav-item-sidebar" data-tab="tab-incomparecencia_decaimiento">📄 Acta de Incomparecencia y Decaimiento de Derecho de Defensa</li> 
-      <li class="nav-item-sidebar" data-tab="tab-resuelvo_defensa">📄 Resuelvo Escrito de Defensa</li> 
+      <li class="nav-item-sidebar" data-tab="tab-auto_imputacion">📄 AUTO DE IMPUTACIÓN</li> 
+      <li class="nav-item-sidebar" data-tab="tab-acta_not_auto_imputacion">📄 ACTA NOT. AUTO DE IMPUTACIÓN</li> 
+      <li class="nav-item-sidebar" data-tab="tab-stud_procedimiento_abreviado">📄 STUD. PROCEDIMIENTO ABREVIADO</li> 
+      <li class="nav-item-sidebar" data-tab="tab-acta_acuerdo_procedimiento_abreviado">📄 ACTA ACUERDO PROCEDIMIENTO ABREVIADO</li> 
+      <li class="nav-item-sidebar" data-tab="tab-incomparecencia_decaimIENTO">📄 INCOMPARECENCIA Y DECAIMIENTO</li> 
+      <li class="nav-item-sidebar" data-tab="tab-resuelvo_defensa">📄 RESUELVO DEFENSA</li> 
       <li class="nav-item-sidebar" data-tab="tab-cierre">📄 Dto. Cierre de Actuaciones</li> 
-      <li class="nav-item-sidebar" data-tab="tab-auto_elevacion">📄 Auto de Elevación</li> 
-      <li class="nav-item-sidebar" data-tab="tab-acta_not_auto_elevacion">📄 Acta de notificación de Auto de Elevación</li> 
+      <li class="nav-item-sidebar" data-tab="tab-auto_elevacion">📄 AUTO DE ELEVACIÓN</li> 
+      <li class="nav-item-sidebar" data-tab="tab-acta_not_auto_elevacion">📄 ACTA NOT. AUTO DE ELEVACIÓN</li> 
       <li class="nav-item-sidebar" data-tab="tab-sintesis_conclusiones">📄 Síntesis y Conclusiones</li> 
     </ul> 
   </div>
 </aside> 
 
 <!-- ==========================================================================
-     BLOQUE: CONTENEDOR PRINCIPAL
+     SECCIÓN HTML: 2. CONTENEDOR PRINCIPAL
      ========================================================================== -->
 <div class="app-container"> 
 
@@ -789,11 +890,12 @@ body {
     <div class="global-controls">
       <button class="btn-secondary" id="btn-expand-all">📂 Expandir Todos</button>
       <button class="btn-secondary" id="btn-collapse-all">📁 Contraer Todos</button>
+      <button class="btn-secondary btn-danger" onclick="limpiarTodoCargaDatos()">🧹 Limpiar Todo</button>
     </div>
 
     <div class="accordion-container">
 
-<!-- SUB-BLOQUE 1: PROCEDENCIA Y DEPENDENCIA INSTRUCTORA -->
+      <!-- SUB-BLOQUE 1: PROCEDENCIA Y DEPENDENCIA INSTRUCTORA -->
       <div class="sheet-card-block" id="block-1">
         <div class="sheet-card-header">
           <span>🏛️ 1. PROCEDENCIA Y DEPENDENCIA INSTRUCTORA</span>
@@ -1043,31 +1145,6 @@ body {
           <div class="sheet-row-single"><div class="sheet-row-header"><label>DPTO JUDICIAL:</label><button class="btn-clear-field" onclick="limpiarCampo('f_88_dpto_judicial')">✕</button></div><input type="text" id="f_88_dpto_judicial" value="MORON"></div>
           <div class="sheet-row-single"><div class="sheet-row-header"><label>PROCESO PENAL N°:</label><button class="btn-clear-field" onclick="limpiarCampo('f_89_proceso_penal')">✕</button></div><input type="text" id="f_89_proceso_penal" value="PP-00-00-000000-26/00"></div>
           <div class="sheet-row-single"><div class="sheet-row-header"><label>CARÁTULA PENAL:</label><button class="btn-clear-field" onclick="limpiarCampo('f_90_caratula_penal')">✕</button></div><input type="text" id="f_90_caratula_penal" value="Lesiones culposas"></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-      <!-- Subbloque 8: TEXTOS Y RELATOS DEL SUMARIO -->
-      <div class="sheet-card-block">
-        <div class="sheet-card-header">
-          <span>📝 8. TEXTOS Y RELATOS DEL SUMARIO</span>
-          <span class="toggle-icon">▼</span>
-        </div>
-        <div class="sheet-card-body">
-          <div class="sheet-row-single" style="grid-column: 1 / -1;">
-            <label>RELATO DEL ACTA DE CONSTATACIÓN:</label>
-            <textarea id="f_78_relato_acta"></textarea>
-          </div>
-          <div class="sheet-row-single" style="grid-column: 1 / -1;">
-            <label>SÍNTESIS DEL HECHO / PARTE ESCRITO:</label>
-            <textarea id="f_79_sintesis_hecho"></textarea>
-          </div>
-          <div class="sheet-row-single" style="grid-column: 1 / -1;">
-            <label>DECLARACIÓN TESTIMONIAL (RELATO ESPECÍFICO):</label>
-            <textarea id="f_80_relato_testimonial"></textarea>
-          </div>
         </div>
       </div>
 
