@@ -793,162 +793,261 @@ body {
 
     <div class="accordion-container">
 
-      <!-- Subbloque 1: DATOS DE LA DEPENDENCIA INSTRUCTORA -->
-      <div class="sheet-card-block">
+<!-- SUB-BLOQUE 1: PROCEDENCIA Y DEPENDENCIA INSTRUCTORA -->
+      <div class="sheet-card-block" id="block-1">
         <div class="sheet-card-header">
-          <span>🏛️ 1. DATOS DE LA DEPENDENCIA INSTRUCTORA</span>
-          <span class="toggle-icon">▼</span>
+          <span>🏛️ 1. PROCEDENCIA Y DEPENDENCIA INSTRUCTORA</span>
+          <div class="header-actions">
+            <button class="btn-clear-section" onclick="event.stopPropagation(); limpiarSeccion('block-1')">🧹 Limpiar Sección</button>
+            <span class="toggle-icon">▼</span>
+          </div>
         </div>
         <div class="sheet-card-body">
-          <div class="sheet-row-single"><label>FECHA DE RECEPCIÓN:</label><input type="text" id="f_00_fecha_recepcion" value="2 de abril del 2026"></div>
-          <div class="sheet-row-single"><label>DEPENDENCIA INSTRUCTORA:</label><select id="f_01_dependencia" class="select-dependencia"></select></div>
-          <div class="sheet-row-single"><label>DIRECCIÓN:</label><input type="text" id="f_02_direccion" value="San Matías (Ruta provincial 1001) sin número"></div>
-          <div class="sheet-row-single"><label>ENTRE CALLE 1:</label><input type="text" id="f_03_entre_calle_1" value="Achupallas"></div>
-          <div class="sheet-row-single"><label>ENTRE CALLE 2:</label><input type="text" id="f_04_entre_calle_2" value="B. Llorente"></div>
-          <div class="sheet-row-single"><label>PARTIDO:</label><input type="text" id="f_06_partido" value="La Matanza"></div>
-          <div class="sheet-row-single"><label>LOCALIDAD:</label><input type="text" id="f_05_localidad" value="González Catán"></div>
-          <div class="sheet-row-single"><label>INSTRUCTOR SUMARIAL:</label><input type="text" id="f_07_instructor" value="COMISARIO INSPECTOR (CDO.) FERNANDO RUBEN MENDEZ"></div>
-          <div class="sheet-row-single"><label>CARGO INSTRUCTOR SUMARIAL:</label><input type="text" id="f_08_cargo_instructor" value="SUBDIRECTOR"></div>
-          <div class="sheet-row-single"><label>SECRETARIO DE ACTUACIONES:</label><input type="text" id="f_09_secretario" value="OFICIAL SUBAYUDANTE (CDO.) FLORENCIA MILENA ZALAZAR"></div>
-          <div class="sheet-row-single"><label>CARGO DEL SECRETARIO DE ACTUACIONES:</label><input type="text" id="f_10_cargo_secretario" value="DISPONIBLE"></div>
-          <div class="sheet-row-single"><label>COLABORACIÓN A:</label><select id="f_12_colaboracion" class="select-destino"></select></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>FECHA DE RECEPCIÓN:</label><button class="btn-clear-field" onclick="limpiarCampo('f_00_fecha_recepcion')">✕</button></div><input type="text" id="f_00_fecha_recepcion" value="2 de abril del 2026"></div>
+          
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>DEPENDENCIA INSTRUCTORA:</label><button class="btn-clear-field" onclick="limpiarCampo('f_01_dependencia')">✕</button></div>
+            <div class="input-group-custom">
+              <select id="f_01_dependencia" class="select-dependencia"></select>
+              <button class="btn-add-custom" onclick="agregarDestinoPersonalizado('f_01_dependencia')" title="Agregar destino libre">➕ Otro</button>
+            </div>
+          </div>
+
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DIRECCIÓN:</label><button class="btn-clear-field" onclick="limpiarCampo('f_02_direccion')">✕</button></div><input type="text" id="f_02_direccion" value="San Matías (Ruta provincial 1001) sin número"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENTRE CALLE 1:</label><button class="btn-clear-field" onclick="limpiarCampo('f_03_entre_calle_1')">✕</button></div><input type="text" id="f_03_entre_calle_1" value="Achupallas"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENTRE CALLE 2:</label><button class="btn-clear-field" onclick="limpiarCampo('f_04_entre_calle_2')">✕</button></div><input type="text" id="f_04_entre_calle_2" value="B. Llorente"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>PARTIDO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_06_partido')">✕</button></div><input type="text" id="f_06_partido" value="La Matanza"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>LOCALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_05_localidad')">✕</button></div><input type="text" id="f_05_localidad" value="González Catán"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>INSTRUCTOR SUMARIAL:</label><button class="btn-clear-field" onclick="limpiarCampo('f_07_instructor')">✕</button></div><input type="text" id="f_07_instructor" value="COMISARIO MAYOR (CDO.) HERNAN ABEL BIANDIN"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>CARGO INSTRUCTOR SUMARIAL:</label><button class="btn-clear-field" onclick="limpiarCampo('f_08_cargo_instructor')">✕</button></div><input type="text" id="f_08_cargo_instructor" value="SUBDIRECTOR"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>SECRETARIO DE ACTUACIONES:</label><button class="btn-clear-field" onclick="limpiarCampo('f_09_secretario')">✕</button></div><input type="text" id="f_09_secretario" value="OFICIAL SUBAYUDANTE (CDO.) FLORENCIA MILENA ZALAZAR"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>CARGO DEL SECRETARIO DE ACTUACIONES:</label><button class="btn-clear-field" onclick="limpiarCampo('f_10_cargo_secretario')">✕</button></div><input type="text" id="f_10_cargo_secretario" value="DISPONIBLE"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>HORA DEL HECHO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_18_hecho_hora')">✕</button></div><input type="text" id="f_18_hecho_hora" value="08.30 horas"></div>
+          
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>COLABORACIÓN A:</label><button class="btn-clear-field" onclick="limpiarCampo('f_12_colaboracion')">✕</button></div>
+            <div class="input-group-custom">
+              <select id="f_12_colaboracion" class="select-destino"></select>
+              <button class="btn-add-custom" onclick="agregarDestinoPersonalizado('f_12_colaboracion')" title="Agregar destino libre">➕ Otro</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Subbloque 2: DATOS DEL EXPEDIENTE Y LUGAR DEL HECHO -->
-      <div class="sheet-card-block">
+      <!-- SUB-BLOQUE 2: DATOS DEL EXPEDIENTE Y LUGAR DEL HECHO -->
+      <div class="sheet-card-block" id="block-2">
         <div class="sheet-card-header">
           <span>📂 2. DATOS DEL EXPEDIENTE Y LUGAR DEL HECHO</span>
-          <span class="toggle-icon">▼</span>
+          <div class="header-actions">
+            <button class="btn-clear-section" onclick="event.stopPropagation(); limpiarSeccion('block-2')">🧹 Limpiar Sección</button>
+            <span class="toggle-icon">▼</span>
+          </div>
         </div>
         <div class="sheet-card-body">
-          <div class="sheet-row-single"><label>EXP. ELECTRÓNICO N°:</label><input type="text" id="f_23_exp_elec" value="EX-2026-16420475- -GDEBA-DDPRYGEMSGP"></div>
-          <div class="sheet-row-single"><label>CARÁTULA ADMINISTRATIVA:</label><input type="text" id="f_24_caratula" value="21100-082162/2026, DN154527"></div>
-          <div class="sheet-row-single"><label>ENCUADRE ADMINISTRATIVO:</label><input type="text" id="f_25_encuadre" value="-sin encuadre administrativo-"></div>
-          <div class="sheet-row-single"><label>CONTROL DISCIPLINARIO INTERVINIENTE:</label>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>EXP. ELECTRÓNICO N°:</label><button class="btn-clear-field" onclick="limpiarCampo('f_23_exp_elec')">✕</button></div><input type="text" id="f_23_exp_elec" value="EX-2026-16420475- -GDEBA-DDPRYGEMSGP"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>CARÁTULA ADMINISTRATIVA:</label><button class="btn-clear-field" onclick="limpiarCampo('f_24_caratula')">✕</button></div><input type="text" id="f_24_caratula" value="21100 - 082162/2026 - DN154527"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENCUADRE ADMINISTRATIVO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_25_encuadre')">✕</button></div><input type="text" id="f_25_encuadre" value="-sin encuadre administrativo-"></div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>CONTROL DISCIPLINARIO INTERVINIENTE:</label><button class="btn-clear-field" onclick="limpiarCampo('f_26_intervencion')">✕</button></div>
             <select id="f_26_intervencion">
               <option value="DEPARTAMENTO DE COORDINACION Y CONTROL DISCIPLINARIO">DEPARTAMENTO DE COORDINACION Y CONTROL DISCIPLINARIO</option>
               <option value="AUDITORÍA GENERAL DE ASUNTOS INTERNOS (A.G.A.I.)">AUDITORÍA GENERAL DE ASUNTOS INTERNOS (A.G.A.I.)</option>
             </select>
           </div>
-          <div class="sheet-row-single"><label>FECHA DEL HECHO:</label><input type="text" id="f_22_hecho_fecha" value="2 de abril del 2026"></div>
-          <div class="sheet-row-single"><label>HORA DEL HECHO:</label><input type="text" id="f_18_hecho_hora" value="08.30"></div>
-          <div class="sheet-row-single"><label>LUGAR DEL HECHO:</label><input type="text" id="f_27_hecho_lugar" value="Ruta Provincial 1001"></div>
-          <div class="sheet-row-single"><label>ENTRE CALLE 1:</label><input type="text" id="f_31_ec1" value="Achupallas"></div>
-          <div class="sheet-row-single"><label>ENTRE CALLE 2:</label><input type="text" id="f_32_ec2" value="B. Llorente"></div>
-          <div class="sheet-row-single"><label>LOCALIDAD:</label><input type="text" id="f_39_hecho_loc" value="González Catán"></div>
-          <div class="sheet-row-single"><label>PARTIDO:</label><input type="text" id="f_40_hecho_partido" value="La Matanza"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>LUGAR DEL HECHO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_27_hecho_lugar')">✕</button></div><input type="text" id="f_27_hecho_lugar" value="Ruta Provincial 1001"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>FECHA DEL HECHO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_22_hecho_fecha')">✕</button></div><input type="text" id="f_22_hecho_fecha" value="2 de abril del 2026"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENTRE CALLE 1:</label><button class="btn-clear-field" onclick="limpiarCampo('f_31_ec1')">✕</button></div><input type="text" id="f_31_ec1" value="Achupallas"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENTRE CALLE 2:</label><button class="btn-clear-field" onclick="limpiarCampo('f_32_ec2')">✕</button></div><input type="text" id="f_32_ec2" value="B. Llorente"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>LOCALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_39_hecho_loc')">✕</button></div><input type="text" id="f_39_hecho_loc" value="González Catán"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>PARTIDO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_40_hecho_partido')">✕</button></div><input type="text" id="f_40_hecho_partido" value="La Matanza"></div>
         </div>
       </div>
 
-      <!-- Subbloque 3: DATOS DE LA VÍCTIMA -->
-      <div class="sheet-card-block collapsed">
+      <!-- SUB-BLOQUE 3: DATOS DE LA VÍCTIMA (MÚLTIPLE) -->
+      <div class="sheet-card-block collapsed" id="block-3">
         <div class="sheet-card-header">
-          <span>🩺 3. DATOS DE LA VÍCTIMA</span>
-          <span class="toggle-icon">▼</span>
+          <span>🩺 3. DATOS DE LA VÍCTIMA (MÚLTIPLE)</span>
+          <div class="header-actions">
+            <button class="btn-clear-section" onclick="event.stopPropagation(); limpiarMultiPersona('victimas')">🧹 Limpiar Lista</button>
+            <span class="toggle-icon">▼</span>
+          </div>
         </div>
         <div class="sheet-card-body">
-          <div class="sheet-row-single"><label>JERARQUÍA, LEGAJO Y NOMBRES:</label><input type="text" id="f_51_vic_nombre" value=""></div>
-          <div class="sheet-row-single"><label>EDAD:</label><input type="text" id="f_52_vic_edad" value=""></div>
-          <div class="sheet-row-single"><label>DNI:</label><input type="text" id="f_53_vic_dni" value=""></div>
-          <div class="sheet-row-single"><label>DOMICILIO:</label><input type="text" id="f_54_vic_domicilio" value=""></div>
-          <div class="sheet-row-single"><label>ENTRE CALLES:</label><input type="text" id="f_55_vic_entre_calles" value=""></div>
-          <div class="sheet-row-single"><label>LOCALIDAD:</label><input type="text" id="f_56_vic_localidad" value=""></div>
-          <div class="sheet-row-single"><label>PARTIDO:</label><input type="text" id="f_57_vic_partido" value=""></div>
-          <div class="sheet-row-single"><label>CONTACTO:</label><input type="text" id="f_58_vic_contacto" value=""></div>
-          <div class="sheet-row-single"><label>DESTINO:</label><select id="f_59_vic_destino" class="select-destino"></select></div>
-          <div class="sheet-row-single"><label>ESCALÓN:</label><input type="text" id="f_59b_vic_escalon" value="-"></div>
-          <div class="sheet-row-single"><label>HORARIO DE ENTRADA:</label><input type="text" id="f_59c_vic_entrada" value="-"></div>
-          <div class="sheet-row-single"><label>HORARIO DE SALIDA:</label><input type="text" id="f_59d_vic_salida" value="-"></div>
-          <div class="sheet-row-single"><label>MODALIDAD:</label><input type="text" id="f_59e_vic_modalidad" value="-"></div>
-          <div class="sheet-row-single"><label>CIRCUNSTANCIAS AL MOMENTO DEL HECHO:</label><select id="f_59f_vic_circunstancias" class=""></select></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>JERARQUÍA, LEGAJO Y NOMBRES:</label><button class="btn-clear-field" onclick="limpiarCampo('f_51_vic_nombre')">✕</button></div><input type="text" id="f_51_vic_nombre" placeholder="Ej: OFICIAL (E.G.) LEGAJO 123.456 GOMEZ ANA"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>EDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_52_vic_edad')">✕</button></div><input type="text" id="f_52_vic_edad"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DNI:</label><button class="btn-clear-field" onclick="limpiarCampo('f_53_vic_dni')">✕</button></div><input type="text" id="f_53_vic_dni"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DOMICILIO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_54_vic_domicilio')">✕</button></div><input type="text" id="f_54_vic_domicilio"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENTRE CALLES:</label><button class="btn-clear-field" onclick="limpiarCampo('f_55_vic_entre_calles')">✕</button></div><input type="text" id="f_55_vic_entre_calles"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>LOCALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_56_vic_localidad')">✕</button></div><input type="text" id="f_56_vic_localidad"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>PARTIDO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_57_vic_partido')">✕</button></div><input type="text" id="f_57_vic_partido"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>CONTACTO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_58_vic_contacto')">✕</button></div><input type="text" id="f_58_vic_contacto"></div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>DESTINO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_59_vic_destino')">✕</button></div>
+            <div class="input-group-custom">
+              <select id="f_59_vic_destino" class="select-destino"></select>
+              <button class="btn-add-custom" onclick="agregarDestinoPersonalizado('f_59_vic_destino')" title="Agregar destino libre">➕ Otro</button>
+            </div>
+          </div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ESCALÓN:</label><button class="btn-clear-field" onclick="limpiarCampo('f_59b_vic_escalon')">✕</button></div><input type="text" id="f_59b_vic_escalon" value="-"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>HORARIO ENTRADA:</label><button class="btn-clear-field" onclick="limpiarCampo('f_59c_vic_entrada')">✕</button></div><input type="text" id="f_59c_vic_entrada" value="-"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>HORARIO SALIDA:</label><button class="btn-clear-field" onclick="limpiarCampo('f_59d_vic_salida')">✕</button></div><input type="text" id="f_59d_vic_salida" value="-"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>MODALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_59e_vic_modalidad')">✕</button></div><input type="text" id="f_59e_vic_modalidad" value="-"></div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>CIRCUNSTANCIAS AL MOMENTO DEL HECHO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_59f_vic_circunstancias')">✕</button></div>
+            <select id="f_59f_vic_circunstancias" class="select-circunstancias"></select>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+            <button class="btn-secondary" style="background:#0284c7;" onclick="agregarPersona('victimas')">➕ Guardar/Agregar Víctima a la Lista</button>
+          </div>
+
+          <div class="multi-person-container" id="container-lista-victimas"></div>
         </div>
       </div>
 
-      <!-- Subbloque 4: DATOS DEL IMPUTADO -->
-      <div class="sheet-card-block collapsed">
+      <!-- SUB-BLOQUE 4: DATOS DEL IMPUTADO (MÚLTIPLE) -->
+      <div class="sheet-card-block collapsed" id="block-4">
         <div class="sheet-card-header">
-          <span>⚖️ 4. DATOS DEL IMPUTADO</span>
-          <span class="toggle-icon">▼</span>
+          <span>⚖️ 4. DATOS DEL IMPUTADO (MÚLTIPLE)</span>
+          <div class="header-actions">
+            <button class="btn-clear-section" onclick="event.stopPropagation(); limpiarMultiPersona('imputados')">🧹 Limpiar Lista</button>
+            <span class="toggle-icon">▼</span>
+          </div>
         </div>
         <div class="sheet-card-body">
-          <div class="sheet-row-single"><label>JERARQUÍA, LEGAJO Y NOMBRES:</label><input type="text" id="f_42_imp_nombre" value=""></div>
-          <div class="sheet-row-single"><label>EDAD:</label><input type="text" id="f_43_imp_edad" value=""></div>
-          <div class="sheet-row-single"><label>DNI:</label><input type="text" id="f_44_imp_dni" value=""></div>
-          <div class="sheet-row-single"><label>DOMICILIO:</label><input type="text" id="f_45_imp_domicilio" value=""></div>
-          <div class="sheet-row-single"><label>ENTRE CALLES:</label><input type="text" id="f_46_imp_entre_calles" value=""></div>
-          <div class="sheet-row-single"><label>LOCALIDAD:</label><input type="text" id="f_47_imp_localidad" value=""></div>
-          <div class="sheet-row-single"><label>PARTIDO:</label><input type="text" id="f_48_imp_partido" value=""></div>
-          <div class="sheet-row-single"><label>CONTACTO:</label><input type="text" id="f_49_imp_contacto" value=""></div>
-          <div class="sheet-row-single"><label>DESTINO:</label><select id="f_50_imp_destino" class="select-destino"></select></div>
-          <div class="sheet-row-single"><label>ESCALÓN:</label><input type="text" id="f_50b_imp_escalon" value="-"></div>
-          <div class="sheet-row-single"><label>HORARIO DE ENTRADA:</label><input type="text" id="f_50c_imp_entrada" value="-"></div>
-          <div class="sheet-row-single"><label>HORARIO DE SALIDA:</label><input type="text" id="f_50d_imp_salida" value="-"></div>
-          <div class="sheet-row-single"><label>MODALIDAD:</label><input type="text" id="f_50e_imp_modalidad" value="-"></div>
-          <div class="sheet-row-single"><label>CIRCUNSTANCIAS AL MOMENTO DEL HECHO:</label><select id="f_50f_imp_circunstancias" class=""></select></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>JERARQUÍA, LEGAJO Y NOMBRES:</label><button class="btn-clear-field" onclick="limpiarCampo('f_42_imp_nombre')">✕</button></div><input type="text" id="f_42_imp_nombre" placeholder="Ej: OFICIAL (E.G.) LEGAJO 654.321 LÓPEZ MARIO"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>EDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_43_imp_edad')">✕</button></div><input type="text" id="f_43_imp_edad"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DNI:</label><button class="btn-clear-field" onclick="limpiarCampo('f_44_imp_dni')">✕</button></div><input type="text" id="f_44_imp_dni"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DOMICILIO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_45_imp_domicilio')">✕</button></div><input type="text" id="f_45_imp_domicilio"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENTRE CALLES:</label><button class="btn-clear-field" onclick="limpiarCampo('f_46_imp_entre_calles')">✕</button></div><input type="text" id="f_46_imp_entre_calles"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>LOCALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_47_imp_localidad')">✕</button></div><input type="text" id="f_47_imp_localidad"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>PARTIDO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_48_imp_partido')">✕</button></div><input type="text" id="f_48_imp_partido"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>CONTACTO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_49_imp_contacto')">✕</button></div><input type="text" id="f_49_imp_contacto"></div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>DESTINO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_50_imp_destino')">✕</button></div>
+            <div class="input-group-custom">
+              <select id="f_50_imp_destino" class="select-destino"></select>
+              <button class="btn-add-custom" onclick="agregarDestinoPersonalizado('f_50_imp_destino')" title="Agregar destino libre">➕ Otro</button>
+            </div>
+          </div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ESCALÓN:</label><button class="btn-clear-field" onclick="limpiarCampo('f_50b_imp_escalon')">✕</button></div><input type="text" id="f_50b_imp_escalon" value="-"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>HORARIO ENTRADA:</label><button class="btn-clear-field" onclick="limpiarCampo('f_50c_imp_entrada')">✕</button></div><input type="text" id="f_50c_imp_entrada" value="-"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>HORARIO SALIDA:</label><button class="btn-clear-field" onclick="limpiarCampo('f_50d_imp_salida')">✕</button></div><input type="text" id="f_50d_imp_salida" value="-"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>MODALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_50e_imp_modalidad')">✕</button></div><input type="text" id="f_50e_imp_modalidad" value="-"></div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>CIRCUNSTANCIAS AL MOMENTO DEL HECHO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_50f_imp_circunstancias')">✕</button></div>
+            <select id="f_50f_imp_circunstancias" class="select-circunstancias"></select>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+            <button class="btn-secondary" style="background:#0284c7;" onclick="agregarPersona('imputados')">➕ Guardar/Agregar Imputado a la Lista</button>
+          </div>
+
+          <div class="multi-person-container" id="container-lista-imputados"></div>
         </div>
       </div>
 
-      <!-- Subbloque 5: DATOS DEL DENUNCIANTE -->
-      <div class="sheet-card-block">
+      <!-- SUB-BLOQUE 5: DATOS DEL DENUNCIANTE / TESTIGO (MÚLTIPLE) -->
+      <div class="sheet-card-block" id="block-5">
         <div class="sheet-card-header">
-          <span>📢 5. DATOS DEL DENUNCIANTE</span>
-          <span class="toggle-icon">▼</span>
+          <span>📢 5. DATOS DEL DENUNCIANTE / TESTIGO (MÚLTIPLE)</span>
+          <div class="header-actions">
+            <button class="btn-clear-section" onclick="event.stopPropagation(); limpiarMultiPersona('denunciantes')">🧹 Limpiar Lista</button>
+            <span class="toggle-icon">▼</span>
+          </div>
         </div>
         <div class="sheet-card-body">
-          <div class="sheet-row-single"><label>JERARQUÍA, LEGAJO Y NOMBRES:</label><input type="text" id="f_60_den_nombre" value=""></div>
-          <div class="sheet-row-single"><label>EDAD:</label><input type="text" id="f_61_den_edad" value=""></div>
-          <div class="sheet-row-single"><label>NACIONALIDAD:</label><input type="text" id="f_61b_den_nacionalidad" value=""></div>
-          <div class="sheet-row-single"><label>ESTADO CIVIL:</label><input type="text" id="f_61c_den_est_civil" value=""></div>
-          <div class="sheet-row-single"><label>PROFESIÓN / OCUPACIÓN:</label><input type="text" id="f_61d_den_profesion" value=""></div>
-          <div class="sheet-row-single"><label>DNI:</label><input type="text" id="f_62_den_dni" value=""></div>
-          <div class="sheet-row-single"><label>DOMICILIO:</label><input type="text" id="f_63_den_domicilio" value=""></div>
-          <div class="sheet-row-single"><label>ENTRE CALLE 1:</label><input type="text" id="f_64_den_entre_calles" value=""></div>
-          <div class="sheet-row-single"><label>ENTRE CALLE 2:</label><input type="text" id="f_64b_den_entre_calles_2" value=""></div>
-          <div class="sheet-row-single"><label>LOCALIDAD:</label><input type="text" id="f_65_den_localidad" value=""></div>
-          <div class="sheet-row-single"><label>PARTIDO:</label><input type="text" id="f_66_den_partido" value=""></div>
-          <div class="sheet-row-single"><label>CONTACTO:</label><input type="text" id="f_67_den_contacto" value=""></div>
-          <div class="sheet-row-single"><label>DESTINO:</label><select id="f_68_den_destino" class="select-destino"></select></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>JERARQUÍA, LEGAJO Y NOMBRES:</label><button class="btn-clear-field" onclick="limpiarCampo('f_60_den_nombre')">✕</button></div><input type="text" id="f_60_den_nombre" value="ROLDAN JOSE LUIS"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>EDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_61_den_edad')">✕</button></div><input type="text" id="f_61_den_edad" value="35"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>NACIONALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_61b_den_nacionalidad')">✕</button></div><input type="text" id="f_61b_den_nacionalidad" value="ARGENTINA"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ESTADO CIVIL:</label><button class="btn-clear-field" onclick="limpiarCampo('f_61c_den_est_civil')">✕</button></div><input type="text" id="f_61c_den_est_civil" value="SOLTERO"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>PROFESIÓN / OCUPACIÓN:</label><button class="btn-clear-field" onclick="limpiarCampo('f_61d_den_profesion')">✕</button></div><input type="text" id="f_61d_den_profesion" value="EMPLEADO POLICIAL"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DNI:</label><button class="btn-clear-field" onclick="limpiarCampo('f_62_den_dni')">✕</button></div><input type="text" id="f_62_den_dni" value="33.444.555"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DOMICILIO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_63_den_domicilio')">✕</button></div><input type="text" id="f_63_den_domicilio" value="Av. San Martín 1234"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENTRE CALLE 1:</label><button class="btn-clear-field" onclick="limpiarCampo('f_64_den_entre_calles')">✕</button></div><input type="text" id="f_64_den_entre_calles" value="Belgrano"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENTRE CALLE 2:</label><button class="btn-clear-field" onclick="limpiarCampo('f_64b_den_entre_calles_2')">✕</button></div><input type="text" id="f_64b_den_entre_calles_2" value="Moreno"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>LOCALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_65_den_localidad')">✕</button></div><input type="text" id="f_65_den_localidad" value="González Catán"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>PARTIDO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_66_den_partido')">✕</button></div><input type="text" id="f_66_den_partido" value="La Matanza"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>CONTACTO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_67_den_contacto')">✕</button></div><input type="text" id="f_67_den_contacto" value="11-2233-4455"></div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>DESTINO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_68_den_destino')">✕</button></div>
+            <div class="input-group-custom">
+              <select id="f_68_den_destino" class="select-destino"></select>
+              <button class="btn-add-custom" onclick="agregarDestinoPersonalizado('f_68_den_destino')" title="Agregar destino libre">➕ Otro</button>
+            </div>
+          </div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>JERARQUÍA COMPLETA:</label><button class="btn-clear-field" onclick="limpiarCampo('f_68b_den_jerarquia')">✕</button></div><input type="text" id="f_68b_den_jerarquia" value="OFICIAL (E.G.)"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ESCALAFÓN:</label><button class="btn-clear-field" onclick="limpiarCampo('f_68c_den_escalafon')">✕</button></div><input type="text" id="f_68c_den_escalafon" value="GENERAL"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>LEGAJO PERSONAL N°:</label><button class="btn-clear-field" onclick="limpiarCampo('f_68d_den_legajo')">✕</button></div><input type="text" id="f_68d_den_legajo" value="123.456"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>CUMPLE SERVICIOS EN:</label><button class="btn-clear-field" onclick="limpiarCampo('f_68e_den_servicio_lugar')">✕</button></div><input type="text" id="f_68e_den_servicio_lugar" value="DIVISION FUERZA BARRIAL DE APROXIMACION (FBA) IX"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>FUNCIÓN O CARGO EN EL DESTINO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_68f_den_funcion')">✕</button></div><input type="text" id="f_68f_den_funcion" value="IMAGINARIA DE GUARDIA"></div>
+          
+          <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+            <button class="btn-secondary" style="background:#0284c7;" onclick="agregarPersona('denunciantes')">➕ Guardar/Agregar Denunciante a la Lista</button>
+          </div>
+
+          <div class="multi-person-container" id="container-lista-denunciantes"></div>
         </div>
       </div>
 
-      <!-- Subbloque 6: DATOS DEL CAUSANTE -->
-      <div class="sheet-card-block collapsed">
+      <!-- SUB-BLOQUE 6: DATOS DEL CAUSANTE (MÚLTIPLE) -->
+      <div class="sheet-card-block collapsed" id="block-6">
         <div class="sheet-card-header">
-          <span>👤 6. DATOS DEL CAUSANTE</span>
-          <span class="toggle-icon">▼</span>
+          <span>👤 6. DATOS DEL CAUSANTE (MÚLTIPLE)</span>
+          <div class="header-actions">
+            <button class="btn-clear-section" onclick="event.stopPropagation(); limpiarMultiPersona('causantes')">🧹 Limpiar Lista</button>
+            <span class="toggle-icon">▼</span>
+          </div>
         </div>
         <div class="sheet-card-body">
-          <div class="sheet-row-single"><label>JERARQUÍA, LEGAJO Y NOMBRES:</label><input type="text" id="f_13_cau_nombre" value=""></div>
-          <div class="sheet-row-single"><label>EDAD:</label><input type="text" id="f_14_cau_edad" value=""></div>
-          <div class="sheet-row-single"><label>DNI:</label><input type="text" id="f_15_cau_dni" value=""></div>
-          <div class="sheet-row-single"><label>DOMICILIO:</label><input type="text" id="f_16_cau_domicilio" value=""></div>
-          <div class="sheet-row-single"><label>ENTRE CALLES:</label><input type="text" id="f_17_cau_entre_calles" value=""></div>
-          <div class="sheet-row-single"><label>LOCALIDAD:</label><input type="text" id="f_18_cau_localidad" value=""></div>
-          <div class="sheet-row-single"><label>PARTIDO:</label><input type="text" id="f_19_cau_partido" value=""></div>
-          <div class="sheet-row-single"><label>CONTACTO:</label><input type="text" id="f_20_cau_contacto" value=""></div>
-          <div class="sheet-row-single"><label>DESTINO:</label><select id="f_21_cau_destino" class="select-destino"></select></div>
-          <div class="sheet-row-single"><label>ESCALÓN:</label><input type="text" id="f_21b_cau_escalon" value="-"></div>
-          <div class="sheet-row-single"><label>HORARIO DE ENTRADA:</label><input type="text" id="f_21c_cau_entrada" value="-"></div>
-          <div class="sheet-row-single"><label>HORARIO DE SALIDA:</label><input type="text" id="f_21d_cau_salida" value="-"></div>
-          <div class="sheet-row-single"><label>MODALIDAD:</label><input type="text" id="f_21e_cau_modalidad" value="-"></div>
-          <div class="sheet-row-single"><label>CIRCUNSTANCIAS AL MOMENTO DEL HECHO:</label><select id="f_21f_cau_circunstancias" class=""></select></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>JERARQUÍA, LEGAJO Y NOMBRES:</label><button class="btn-clear-field" onclick="limpiarCampo('f_13_cau_nombre')">✕</button></div><input type="text" id="f_13_cau_nombre" value="PÉREZ JUAN CARLOS"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>EDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_14_cau_edad')">✕</button></div><input type="text" id="f_14_cau_edad" value="30"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DNI:</label><button class="btn-clear-field" onclick="limpiarCampo('f_15_cau_dni')">✕</button></div><input type="text" id="f_15_cau_dni" value="38.888.999"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DOMICILIO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_16_cau_domicilio')">✕</button></div><input type="text" id="f_16_cau_domicilio" value="Calle Falsa 123"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ENTRE CALLES:</label><button class="btn-clear-field" onclick="limpiarCampo('f_17_cau_entre_calles')">✕</button></div><input type="text" id="f_17_cau_entre_calles" value="Rivadavia"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>LOCALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_18_cau_localidad')">✕</button></div><input type="text" id="f_18_cau_localidad" value="Ramos Mejía"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>PARTIDO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_19_cau_partido')">✕</button></div><input type="text" id="f_19_cau_partido" value="La Matanza"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>CONTACTO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_20_cau_contacto')">✕</button></div><input type="text" id="f_20_cau_contacto" value="11-9988-7766"></div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>DESTINO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_21_cau_destino')">✕</button></div>
+            <div class="input-group-custom">
+              <select id="f_21_cau_destino" class="select-destino"></select>
+              <button class="btn-add-custom" onclick="agregarDestinoPersonalizado('f_21_cau_destino')" title="Agregar destino libre">➕ Otro</button>
+            </div>
+          </div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>ESCALÓN:</label><button class="btn-clear-field" onclick="limpiarCampo('f_21b_cau_escalon')">✕</button></div><input type="text" id="f_21b_cau_escalon" value="-"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>HORARIO ENTRADA:</label><button class="btn-clear-field" onclick="limpiarCampo('f_21c_cau_entrada')">✕</button></div><input type="text" id="f_21c_cau_entrada" value="-"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>HORARIO SALIDA:</label><button class="btn-clear-field" onclick="limpiarCampo('f_21d_cau_salida')">✕</button></div><input type="text" id="f_21d_cau_salida" value="-"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>MODALIDAD:</label><button class="btn-clear-field" onclick="limpiarCampo('f_21e_cau_modalidad')">✕</button></div><input type="text" id="f_21e_cau_modalidad" value="-"></div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header"><label>CIRCUNSTANCIAS AL MOMENTO DEL HECHO:</label><button class="btn-clear-field" onclick="limpiarCampo('f_21f_cau_circunstancias')">✕</button></div>
+            <select id="f_21f_cau_circunstancias" class="select-circunstancias"></select>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+            <button class="btn-secondary" style="background:#0284c7;" onclick="agregarPersona('causantes')">➕ Guardar/Agregar Causante a la Lista</button>
+          </div>
+
+          <div class="multi-person-container" id="container-lista-causantes"></div>
         </div>
       </div>
 
-      <!-- Subbloque 7: MAGISTRADO Y CAUSA PENAL -->
-      <div class="sheet-card-block collapsed">
+      <!-- SUB-BLOQUE 7: MAGISTRADO Y CAUSA PENAL -->
+      <div class="sheet-card-block collapsed" id="block-7">
         <div class="sheet-card-header">
           <span>⚖ 7. MAGISTRADO Y CAUSA PENAL</span>
-          <span class="toggle-icon">▼</span>
+          <div class="header-actions">
+            <button class="btn-clear-section" onclick="event.stopPropagation(); limpiarSeccion('block-7')">🧹 Limpiar Sección</button>
+            <span class="toggle-icon">▼</span>
+          </div>
         </div>
         <div class="sheet-card-body">
-          <div class="sheet-row-single"><label>MAGISTRADO INTERVINIENTE:</label><input type="text" id="f_87_magistrado" value="UFI N° 1 DE MORON"></div>
-          <div class="sheet-row-single"><label>DPTO JUDICIAL:</label><input type="text" id="f_88_dpto_judicial" value="MORON"></div>
-          <div class="sheet-row-single"><label>PROCESO PENAL N°:</label><input type="text" id="f_89_proceso_penal" value="PP-00-00-000000-26/00"></div>
-          <div class="sheet-row-single"><label>CARÁTULA PENAL:</label><input type="text" id="f_90_caratula_penal" value="Lesiones culposas"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>MAGISTRADO INTERVINIENTE:</label><button class="btn-clear-field" onclick="limpiarCampo('f_87_magistrado')">✕</button></div><input type="text" id="f_87_magistrado" value="UFI N° 1 DE MORON"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>DPTO JUDICIAL:</label><button class="btn-clear-field" onclick="limpiarCampo('f_88_dpto_judicial')">✕</button></div><input type="text" id="f_88_dpto_judicial" value="MORON"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>PROCESO PENAL N°:</label><button class="btn-clear-field" onclick="limpiarCampo('f_89_proceso_penal')">✕</button></div><input type="text" id="f_89_proceso_penal" value="PP-00-00-000000-26/00"></div>
+          <div class="sheet-row-single"><div class="sheet-row-header"><label>CARÁTULA PENAL:</label><button class="btn-clear-field" onclick="limpiarCampo('f_90_caratula_penal')">✕</button></div><input type="text" id="f_90_caratula_penal" value="Lesiones culposas"></div>
         </div>
       </div>
+
+    </div>
+  </div>
 
       <!-- Subbloque 8: TEXTOS Y RELATOS DEL SUMARIO -->
       <div class="sheet-card-block">
