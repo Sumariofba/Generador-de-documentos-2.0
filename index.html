@@ -21,6 +21,7 @@
   --sidebar-width: 320px;
 }
 
+
 - {
   box-sizing: border-box !important;
   font-family: 'Segoe UI', Arial, sans-serif !important;
@@ -1307,6 +1308,23 @@ window.actaNotAutoImpEstado = {
   textoAutoCorrido: 'TRANSCRIBIR AUTO DE IMPUTACIÓN ADMINISTRATIVO SIN PUNTOS Y APARTE TODO CORRIDO Y ENTRE COMILLAS'
 };
 
+window.studProcAbrevEstado = {
+  calidad: 'causante',
+  articulo: 'artículo 204, incisos "e" y "h"',
+  aclaracion: '',
+  jerarquia: '',
+  legajo: ''
+};
+
+window.actaProcAbrevEstado = {
+  nacionalidad: 'argentina',
+  estadoCivil: 'soltero',
+  fechaNacimiento: '30/12/2003',
+  ocupacion: 'personal policial',
+  articulos: 'Artículo 204, inciso “e”: “No presentar en tiempo y forma la declaración jurada patrimonial impuesta por el artículo 11 inciso j) de la ‘Ley de Personal’, o cualquier otra declaración juramentada cuya presentación le correspondiere por un deber legal”. Artículo 204, inciso “h”: “Cometer, por acción u omisión, todo acto que importe el incumplimiento de un deber legalmente impuesto al personal policial por las normas que rigen su actuación, en tanto se verifique de éste una grave afectación a la ética y la honestidad del funcionario”.',
+  sancion: 'QUINCE (15) DÍAS DE SUSPENSIÓN DE EMPLEO SIN GOCE DE HABERES'
+};
+
 /* ==========================================================================
 3. FUNCIONES DE LIMPIEZA, DESTINOS Y MULTI-PERSONAS
    ========================================================================== */
@@ -1890,6 +1908,82 @@ function renderActaNotAutoImputacionA4Content() {
   const headerHtml = `<div style="text-align:center; font-weight:bold; font-size:14pt; text-transform:uppercase; margin-bottom:1.2em;">ACTA NOTIFICACIÓN AUTO IMPUTACIÓN</div>`;
 
   const texto = `En la localidad de <b>${localidad}</b>, partido de <b>${partido}</b>, provincia de Buenos Aires, republica argentina, en el asiento físico del <b>${dependencia}</b>, sita en calle <b>${direccion}</b> entre calle <b>${entre1}</b> y <b>${entre2}</b> mismo medio, a los <b>${fecha}</b>, siendo las <b>${hora}</b>, el suscripto instructor <b>${instructor}</b>, juntamente con el secretario de actuaciones <b>${secretario}</b>, quien oficiara e testigo de actuaciones conforme el artículo 117 del Código Procesal Penal de la provincia de Buenos Aires, ambos numerarios de esta Dependencia policial de mención, en el marco de Actuación Sumarial Administrativa que se instruye a prima facie <b>${encuadre}</b>, donde resulta imputado: <b>${imputado}</b>, con la intervención del <b>${intervencion}</b>. Esta instrucción hace comparecer a despacho al imputado de autos <b>${imputado}</b>, de <b>${impEdad}</b> años de edad, nacionalidad <b>${est.nacionalidad}</b>, fecha de nacimiento <b>${est.fechaNacimiento}</b>, lugar de nacimiento <b>${est.lugarNacimiento}</b>, estado civil <b>${est.estadoCivil}</b>, Documento Nacional de identidad N° <b>${impDni}</b>, domicilio en calle <b>${impDom}</b>, localidad de <b>${impLoc}</b>, partido de <b>${impPart}</b>, provincia de Buenos Aires, a quien seguidamente se lo ENTERA Y NOTIFICA en forma legal del AUTO DE IMPUTACIÓN dispuesto a fojas que anteceden, por el cual se lo imputa administrativamente en los presentes actuados y cuyo texto reza: “${est.textoAutoCorrido}”. Finalmente, observándose al pie sello medalla identificatorio de la <b>${dependencia}</b>, a la derecha una firma ilegible con sello aclaratorio que reza: ${instructor}. Acto seguido se lo entera al causante de los derechos y garantías consagrados en el DECRETO REGLAMENTARIO 1050/09 DE LA LEY DE PERSONAL 13982, que seguidamente se transcriben: ARTÍCULO 288. Si de la prueba acumulada surgiere la existencia de hechos que constituyen faltas graves al régimen disciplinario y sospechas bastantes de la responsabilidad del personal policial, el instructor procederá al dictado del auto de imputación en el cual hará constar la conducta imputada, la norma infringida, los elementos probatorios en que se funda y la identidad del o de los presuntos responsables. Se citará al imputado para que comparezca al asiento de la dependencia y se lo notificará del auto de imputación y de los elementos que obran en su contra y los derechos que le asisten, haciéndose entrega de una copia certificada del mismo. Se le hará saber además que dentro del plazo de cinco (5) días podrá presentar su descargo por escrito o por comparendo y ofrecer la prueba que acredite sus manifestaciones. Si el imputado no compareciere o no produjera su descargo dentro del plazo legal, se le dará por decaído el derecho y no podrá hacer uso de este en adelante, salvo caso de justificación que deberá acreditar dentro de las cuarenta y ocho (48) horas de vencido dicho plazo, en el mismo escrito de descargo. Asimismo se le hará saber que en cualquier estado del proceso y antes de la primera resolución, podrá ofrecer someterse al procedimiento abreviado. De lo actuado se labrará acta que será firmada por todos los intervinientes. ARTÍCULO 289. En el acto de la notificación del auto de imputación, se le harán conocer al imputado los derechos que le asisten: a) A conocer los hechos que se le atribuyen y tomar, por si o por su defensor, vista de las actuaciones en cualquier estado del procedimiento, siempre que el expediente no se encuentre en estado de resolver. b) A negarse a realizar su descargo, sin que ello implique presunción en su contra. c) A expresar libremente cuanto desee en pos de su defensa y a dictar su descargo. d) A solicitar recibo de la entrega de su descargo o de todo otro escrito que presente. e) A nombrar defensor o asumir su propia defensa. f) A ofrecer prueba. g) A solicitar el procedimiento abreviado. ARTÍCULO 290. El imputado podrá defenderse por sí mismo o ser asistido por un oficial con jerarquía mínima de Oficial de Oficial Inspector, o grado no superior al del instructor. El personal de la Auditoría General de Asuntos Internos, de los organismos de control disciplinarios y de la Asesoría Letrada no podrá desempeñar tal función. El defensor podrá ser elegido por el imputado o solicitar que lo designe el instructor de un listado que anualmente preparará cada Jefatura Departamental o Delegación de Investigaciones u organismos con rango equivalente. El designado oficialmente deberá residir a no más de sesenta (60) kilómetros del asiento de la dependencia donde se instruya el sumario. La defensa es carga del servicio para el oficial designado, sin embargo podrá ejercer solo una a la vez la que concluirá una vez firme el acto que resuelve el expediente. El defensor de oficio aceptará el cargo previa conformidad del imputado. Ambos, indistintamente podrá solicitar que se lo reemplace cuando concurrieran circunstancias o impedimentos incompatibles con la defensa”. ARTÍCULO 291: En la oportunidad de su descargo, el imputado podrá ofrecer la prueba de que intente valerse, cuya procedencia será evaluada por el instructor dentro de los cinco (5) días corridos. Sólo podrá ser rechazada aquella que parezca como manifiestamente superflua o sobreabundante. La denegación de alguna medida deberá fundarse y será irrecurrible. ARTÍCULO 245 (Procedimiento Abreviado): El imputado de una falta administrativa de carácter grave o de competencia originaria de la Auditoría General de Asuntos Internos, podrá solicitar o acogerse a un procedimiento abreviado, acordando con la instrucción el monto de la sanción, la que se establecerá conforme el quantum previsto para la infracción imputada, tomando en consideración los atenuantes y agravantes previstos en esta reglamentación. El acuerdo de procedimiento abreviado importará el carácter de reconocimiento de la existencia de la falta y la participación del sumariado en los hechos, de lo que deberá dejarse expresa constancia. Si la falta imputada fuera de carácter grave, el quantum de la sanción convenida no podrá ser superior a los treinta (30) días de suspensión de empleo. Si lo fuera de competencia específica de la Auditoría General de Asuntos Internos, no podrá superar los cuarenta y cinco (45) días de suspensión de empleo. ARTÍCULO 246. El procedimiento abreviado podrá ser solicitado por el imputado en cualquier estado del proceso, o en su caso, ofrecido al mismo en oportunidad de recibirle declaración indagatoria administrativa y hasta el cierre de la investigación y elevación con dictamen de sanción para resolver, por el Auditor Sumarial interviniente. En oportunidad de la celebración del acuerdo, el Auditor Sumarial o el instructor policial en su caso, procederá a labrar un acta donde se dejará constancia de la sanción acordada, conforme la solicitud y el ofrecimiento realizados, se elevarán las actuaciones al Auditor General de Asuntos Internos o Comisario General a cargo de cada Policía, según el caso, para que proceda a su homologación. El acuerdo se formalizará en un acta, que deberá ser rubricada por el instructor y el imputado y el defensor en caso que se haya designado. ARTÍCULO 247. Cuando hubiera varios imputados, el procedimiento abreviado podrá aplicarse en relación a cada uno de ellos y siempre y cuando todos prestaran su conformidad. ARTÍCULO 248. Para la solicitud u ofrecimiento deberán acreditarse las siguientes condiciones: a) La solicitud de juicio abreviado deberá contener en forma clara, expresa y por escrito, el ofrecimiento del quantum de la sanción a la que el imputado acuerda someterse para la conclusión del sumario. b) El ofrecimiento de juicio abreviado deberá contener en forma clara, expresa y por escrito el encuadre administrativo y propondrá el tipo y el quantum de la sanción a acordar para la finalización del proceso. c) En cualquier caso, el imputado no deberá registrar sanciones firmes por infracciones graves, en los dos (2) años previos a la comisión de la falta que motiva el proceso. Excepcionalmente podrá celebrarse el acuerdo de juicio abreviado por única vez, cuando el imputado registre una sanción anterior firme, menor a los treinta (30) días de suspensión de empleo durante el mismo lapso. ARTÍCULO 249. La homologación del acuerdo, causa estado y será motivo suficiente para el archivo de las actuaciones. En su caso, se levantará la desafectación de servicio que pesa sobre el imputado. El acuerdo no comprenderá ni resolverá cuestión alguna en relación con el perjuicio patrimonial emergente de la falta administrativa imputada y su reclamo tramitará de manera ordinaria ante los organismos de la Constitución. Si quien deba resolver considera excesiva la sanción acordada, podrá disminuirla hasta el quantum que considere corresponder al caso conforme a derecho. ARTÍCULO 250. Si la propuesta fuera desestimada, el Auditor General de Asuntos Internos o el Comisario General, según el caso, devolverá las actuaciones al organismo instructor, retrotrayéndose el proceso a la etapa anterior y prosiguiéndose según su estado sin posibilidad de producirse nuevamente. A esta altura y a su requerimiento toma vista de las presentes actuaciones a los fines de hacer valer su derecho de defensa. Que es todo. No siendo para más se da por finalizado previa lectura que de por sí se da de la presente firmando al pie para constancia juntamente con la instrucción que certifica, recibiendo una copia de igual tenor.`;
+
+  return paginateTextContent(headerHtml, texto, 'sangria-cero');
+}
+
+/* --- STUD. PROCEDIMIENTO ABREVIADO --- */
+window.actualizarStudProcAbrevVista = function() {
+  const prevEl = document.getElementById('stud-proc-abrev-live-preview-target');
+  if (prevEl) prevEl.innerHTML = renderStudProcedimientoAbreviadoA4Content();
+};
+
+function renderStudProcedimientoAbreviadoA4Content() {
+  const d = getFormValues();
+  const est = window.studProcAbrevEstado;
+  const encuadreVal = (d.encuadre && d.encuadre !== '-sin encuadre administrativo-') ? d.encuadre : (d.caratula || 'LESIONES POR ACCIDENTE');
+  const firmaLinea = '…………………………………….';
+  const bloqueFirma = `
+    <div style="margin-top:2.5em; margin-left:7cm; line-height:1.5; font-size:10pt;">
+      <div>${firmaLinea}<br>Firma</div>
+      <div style="margin-top:1.2em;">${est.aclaracion ? `<b>${est.aclaracion}</b>` : firmaLinea}<br>Aclaración</div>
+      <div style="margin-top:1.2em;">${est.jerarquia ? `<b>${est.jerarquia}</b>` : firmaLinea}<br>Jerarquía</div>
+      <div style="margin-top:1.2em;">${est.legajo ? `<b>${est.legajo}</b>` : firmaLinea}<br>Legajo</div>
+    </div>
+  `;
+
+  return renderOficio({
+    ref: 'Star. Procedimiento Abreviado',
+    fechaLugar: `${(d.partido || 'LA MATANZA').toUpperCase()}, ${d.fechaRecepcion || '19 de noviembre del 2025'}.`,
+    destinatariosHtml: `AL SEÑOR ${(d.cargoInstructor || 'SUBDIRECTOR').toUpperCase()}<br>${(d.dependencia || 'DIRECCION FUERZA BARRIAL DE APROXIMACION').toUpperCase()}<br>${(d.instructor || 'COMISARIO (CDO) HERNAN ABEL BIANDIN').toUpperCase()}`,
+    cuerpoHtml: `
+      <div class="sangria-estandar">Me dirijo a usted a los fines de solicitar en el marco de las Actuaciones Sumariales Administrativas en expediente GDEBA N° <b>${d.exp || 'EX-2026-00000000- -GDEBA-DDPRYMGEMSGP'}</b>, donde se digitaliza primigenio caratulado a prima facie "<b>${encuadreVal.toUpperCase()}</b>", en las que resultara ${est.calidad || 'causante'}, en trámite ante el <b>${d.intervencion || 'Departamento Coordinación y Control Disciplinario de la Jefatura de Policía'}</b>, donde fui notificado del AUTO DE IMPUTACIÓN por infringir al ${est.articulo || 'artículo 204, incisos "e" y "h"'}, del Decreto Nº 1050/09 Reglamentario de la Ley de Personal Nº 13.982, se me conceda acogerme al PROCEDIMIENTO ABREVIADO conforme a lo previsto en el artículo 245, 246, 247, 248, 249, 250, 288 y 289 del citado Decreto Nº 1050/09.</div>
+      <div class="sangria-estandar" style="margin-top:1.5em;">Lo expuesto, es todo en cuanto solicito a usted.</div>
+      ${bloqueFirma}
+    `
+  });
+}
+
+/* --- ACTA DE PROCEDIMIENTO ABREVIADO --- */
+window.actualizarActaProcAbrevVista = function() {
+  const prevEl = document.getElementById('acta-proc-abrev-live-preview-target');
+  if (prevEl) prevEl.innerHTML = renderActaProcedimientoAbreviadoA4Content();
+};
+
+function renderActaProcedimientoAbreviadoA4Content() {
+  const d = getFormValues();
+  const est = window.actaProcAbrevEstado;
+
+  const localidad = d.localidad || 'González Catán';
+  const partido = d.partido || 'La Matanza';
+  const dependencia = (d.dependencia || 'DIR. FUERZA BARRIAL DE APROX. (FBA)').toUpperCase();
+  const direccion = d.direccion || 'San Matías (Ruta Provincial 1001) sin número';
+  const entre1 = d.entre1 || 'Achupallas';
+  const entre2 = d.entre2 || 'B. Llorente';
+  const fecha = d.fechaRecepcion || '19 días del mes de noviembre del año 2024';
+  const hora = d.horaHecho || '13:00 horas';
+  const instructor = (d.instructor || 'COMISARIO (CDO.) HERNÁN ABEL BIANDÍN').toUpperCase();
+  const cargoInstructor = d.cargoInstructor || 'Subdirector';
+  const secretario = (d.secretario || 'OFICIAL INSPECTOR RAMÓN NAZARETH ALFONSO').toUpperCase();
+  const cargoSecretario = d.cargoSecretario || 'Jefe de Sección Instrucción Sumarial';
+
+  const imputado = d.impNombre || d.cauNombre || 'Oficial (E.G.) Legajo 442.434, Lautaro Tomás Silibestre';
+  const impEdad = d.impEdad || d.cauEdad || '20';
+  const impDni = d.impDni || d.cauDni || '45.402.028';
+  const impDom = d.impDomicilio || d.cauDomicilio || 'Elías Bedoya 845';
+  const impEC = d.impEntreCalles || d.cauEntreCalles || 'Bogado y Billinghurst';
+  const impLoc = d.impLocalidad || d.cauLocalidad || 'Rafael Castillo';
+  const impPart = d.impPartido || d.cauPartido || 'La Matanza';
+  const impCont = d.impContacto || d.cauContacto || '11-3326-1178';
+  const impDest = d.impDestino || d.cauDestino || 'División Fuerza Barrial de Aproximación XVIII (FBA La Matanza Sur)';
+
+  const exp = d.exp || 'EX-2026-00000000- -GDEBA-DDPRYMGEMSGP';
+  const encuadre = (d.encuadre && d.encuadre !== '-sin encuadre administrativo-') ? d.encuadre : (d.caratula || 'LESIONES POR ACCIDENTE');
+  const intervencion = (d.intervencion || 'DEPARTAMENTO DE COORDINACIÓN Y CONTROL DISCIPLINARIO DE LA JEFATURA DE POLICÍA').toUpperCase();
+
+  const headerHtml = `<div style="text-align:center; font-weight:bold; font-size:14pt; text-transform:uppercase; margin-bottom:1.2em;">ACTA DE PROCEDIMIENTO ABREVIADO</div>`;
+
+  const texto = `En la localidad de <b>${localidad}</b>, partido de <b>${partido}</b>, provincia de Buenos Aires, República Argentina, en el asiento físico de la <b>${dependencia}</b>, sito en “Campo Care”, calle <b>${direccion}</b>, entre <b>${entre1}</b> y <b>${entre2}</b>, a los <b>${fecha}</b>, siendo las <b>${hora}</b>, el suscripto <b>${instructor}</b> -${cargoInstructor}-, juntamente con el <b>${secretario}</b> -${cargoSecretario}-, quien oficia de testigo de actuaciones, ambos numerarios de la citada dependencia, hacen comparecer a despacho al imputado en autos, <b>${imputado}</b>, de nacionalidad <b>${est.nacionalidad}</b>, estado civil <b>${est.estadoCivil}</b>, de <b>${impEdad}</b> años de edad (fecha de nacimiento <b>${est.fechaNacimiento}</b>), de ocupación <b>${est.ocupacion}</b>, titular del DNI N.° <b>${impDni}</b>, con domicilio real en calle <b>${impDom}</b>, entre <b>${impEC}</b>, localidad de <b>${impLoc}</b>, partido de <b>${impPart}</b>, teléfono de contacto <b>${impCont}</b>, numerario actual de la <b>${impDest}</b>. En el marco de Actuaciones Sumariales Administrativas que se tramitan por expediente GDEBA N° <b>${exp}</b>, donde se digitaliza el primigenio caratulado prima facie “<b>${encuadre}</b>”, en trámite ante el <b>${intervencion}</b>. Del análisis de las constancias obrantes en el expediente se tienen por suficientemente acreditados elementos probatorios que permiten sostener que el imputado habría transgredido con su conducta lo tipificado en los siguientes artículos del Decreto 1050/09 reglamentario de la Ley del Personal 13.982: ${est.articulos} Que al notificarse del auto de imputación dictado en autos y habiendo tomado conocimiento de los derechos que le asisten conforme lo normado por el artículo 289 del Decreto 1050/09, el infractor manifestó su voluntad de acogerse al procedimiento abreviado estipulado en los artículos 245 a 250 del citado texto reglamentario, los cuales se transcriben en su parte pertinente: Artículo 245: “El imputado de una falta administrativa de carácter grave o de competencia originaria de la Auditoría General de Asuntos Internos, podrá solicitar o acogerse a un procedimiento abreviado, acordando con la instrucción el monto de la sanción, la que se establecerá conforme el quantum previsto para la infracción imputada, tomando en consideración los atenuantes y agravantes previstos en esta reglamentación. El acuerdo de procedimiento abreviado importará el carácter de reconocimiento de la existencia de la falta y la participación del sumariado en los hechos, de lo que deberá dejarse expresa constancia. Si la falta imputada fuera de carácter grave, el quantum de la sanción convenida no podrá ser superior a los treinta (30) días de suspensión de empleo. Si lo fuera de competencia específica de la Auditoría General de Asuntos Internos, no podrá superar los cuarenta y cinco (45) días de suspensión de empleo”. Artículo 246: “El procedimiento abreviado podrá ser solicitado por el imputado en cualquier estado del proceso, o en su caso, ofrecido al mismo en oportunidad de recibirle declaración indagatoria administrativa y hasta el cierre de la investigación y elevación con dictamen de sanción para resolver, por el Auditor Sumarial interviniente. En oportunidad de la celebración del acuerdo, el Auditor Sumarial o el instructor policial en su caso, procederá a labrar un acta donde se dejará constancia de la sanción acordada, conforme la solicitud y el ofrecimiento realizados, se elevarán las actuaciones al Auditor General de Asuntos Internos o Comisario General a cargo de cada Policía, según el caso, para que proceda a su homologación. El acuerdo se formalizará en un acta, que deberá ser rubricada por el instructor y el imputado y el defensor en caso que se haya designado”. Artículo 247: “Cuando hubiera varios imputados, el procedimiento abreviado podrá aplicarse en relación a cada uno de ellos y siempre y cuando todos prestaran su conformidad”. Artículo 248: “Para la solicitud u ofrecimiento deberán acreditarse las siguientes condiciones: a) La solicitud de juicio abreviado deberá contener en forma clara, expresa y por escrito, el ofrecimiento del quantum de la sanción a la que el imputado acuerda someterse para la conclusión del sumario. b) El ofrecimiento de juicio abreviado deberá contener en forma clara, expresa y por escrito el encuadre administrativo y propondrá el tipo y el quantum de la sanción a acordar para la finalización del proceso. c) En cualquier caso, el imputado no deberá registrar sanciones firmes por infracciones graves, en los dos (2) años previos a la comisión de la falta que motiva el proceso. Excepcionalmente podrá celebrarse el acuerdo de juicio abreviado por única vez, cuando el imputado registre una sanción anterior firme, menor a los treinta (30) días de suspensión de empleo durante el mismo lapso”. Artículo 249: “La homologación del acuerdo, causa estado y será motivo suficiente para el archivo de las actuaciones. En su caso, se levantará la desafectación de servicio que pesa sobre el imputado. El acuerdo no comprenderá ni resolverá cuestión alguna en relación con el perjuicio patrimonial emergente de la falta administrativa imputada y su reclamo tramitará de manera ordinaria ante los organismos de la Constitución. Si quien deba resolver considera excesiva la sanción acordada, podrá disminuirla hasta el quantum que considere corresponder al caso conforme a derecho”. Artículo 250: “Si la propuesta fuera desestimada, el Auditor General de Asuntos Internos o el Comisario General, según el caso, devolverá las actuaciones al organismo instructor, retrotrayéndose el proceso a la etapa anterior y prosiguiéndose según su estado sin posibilidad de producirse nuevamente. Tal resolución es irrecurrible”. En virtud de lo expuesto, y habiéndose dado cumplimiento a los recaudos exigidos por el artículo 248 del Decreto 1050/09, el suscripto instructor estima que, conforme a los elementos probatorios reunidos, corresponde aplicar al caso una sanción disciplinaria consistente en <b>${est.sancion}</b>. Acto seguido, el <b>${imputado}</b>, deja expresa constancia de que reconoce la existencia de la falta y su participación en los hechos, y presta total conformidad con el encuadre administrativo y la sanción propuesta. No siendo para más y no habiendo otra diligencia que cumplimentar, se labra la presente acta que, previa lectura y ratificación de su contenido, es firmada al pie por todos los intervinientes para debida constancia legal.`;
 
   return paginateTextContent(headerHtml, texto, 'sangria-cero');
 }
@@ -2500,6 +2594,66 @@ function renderDocumentTemplate(tabKey) {
           </div>
         </div>
         <div id="acta-not-auto-imp-live-preview-target">${renderActaNotAutoImputacionA4Content()}</div>
+      </div>`;
+
+    case 'tab-stud_procedimiento_abreviado':
+      return `<div class="split-preview-layout">
+        <div class="side-form-panel">
+          <div class="side-form-title">⚖️ DATOS PROCEDIMIENTO ABREVIADO</div>
+          <div class="sheet-row-single">
+            <label>CALIDAD PROCESAL:</label>
+            <input type="text" value="${window.studProcAbrevEstado.calidad}" oninput="window.studProcAbrevEstado.calidad=this.value; actualizarStudProcAbrevVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>ARTÍCULO E INCISOS INFRINGIDOS:</label>
+            <input type="text" value="${window.studProcAbrevEstado.articulo}" oninput="window.studProcAbrevEstado.articulo=this.value; actualizarStudProcAbrevVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>ACLARACIÓN (OPCIONAL):</label>
+            <input type="text" placeholder="Dejar vacío para línea punteada" value="${window.studProcAbrevEstado.aclaracion}" oninput="window.studProcAbrevEstado.aclaracion=this.value; actualizarStudProcAbrevVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>JERARQUÍA (OPCIONAL):</label>
+            <input type="text" placeholder="Dejar vacío para línea punteada" value="${window.studProcAbrevEstado.jerarquia}" oninput="window.studProcAbrevEstado.jerarquia=this.value; actualizarStudProcAbrevVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>LEGAJO (OPCIONAL):</label>
+            <input type="text" placeholder="Dejar vacío para línea punteada" value="${window.studProcAbrevEstado.legajo}" oninput="window.studProcAbrevEstado.legajo=this.value; actualizarStudProcAbrevVista();">
+          </div>
+        </div>
+        <div id="stud-proc-abrev-live-preview-target">${renderStudProcedimientoAbreviadoA4Content()}</div>
+      </div>`;
+
+    case 'tab-acta_acuerdo_procedimiento_abreviado':
+      return `<div class="split-preview-layout">
+        <div class="side-form-panel">
+          <div class="side-form-title">⚖️ DATOS ACTA PROC. ABREVIADO</div>
+          <div class="sheet-row-single">
+            <label>NACIONALIDAD (IMPUTADO):</label>
+            <input type="text" value="${window.actaProcAbrevEstado.nacionalidad}" oninput="window.actaProcAbrevEstado.nacionalidad=this.value; actualizarActaProcAbrevVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>ESTADO CIVIL (IMPUTADO):</label>
+            <input type="text" value="${window.actaProcAbrevEstado.estadoCivil}" oninput="window.actaProcAbrevEstado.estadoCivil=this.value; actualizarActaProcAbrevVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>FECHA DE NACIMIENTO:</label>
+            <input type="text" value="${window.actaProcAbrevEstado.fechaNacimiento}" oninput="window.actaProcAbrevEstado.fechaNacimiento=this.value; actualizarActaProcAbrevVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>OCUPACIÓN:</label>
+            <input type="text" value="${window.actaProcAbrevEstado.ocupacion}" oninput="window.actaProcAbrevEstado.ocupacion=this.value; actualizarActaProcAbrevVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>ARTÍCULOS TRANSGREDIDOS:</label>
+            <textarea rows="5" oninput="window.actaProcAbrevEstado.articulos=this.value; actualizarActaProcAbrevVista();">${window.actaProcAbrevEstado.articulos}</textarea>
+          </div>
+          <div class="sheet-row-single">
+            <label>SANCIÓN DISCIPLINARIA ACORDADA:</label>
+            <input type="text" value="${window.actaProcAbrevEstado.sancion}" oninput="window.actaProcAbrevEstado.sancion=this.value; actualizarActaProcAbrevVista();">
+          </div>
+        </div>
+        <div id="acta-proc-abrev-live-preview-target">${renderActaProcedimientoAbreviadoA4Content()}</div>
       </div>`;
 
     case 'tab-star_historial_avl':
