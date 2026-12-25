@@ -22,7 +22,7 @@
 }
 
 
-- {
+* {
   box-sizing: border-box !important;
   font-family: 'Segoe UI', Arial, sans-serif !important;
 }
@@ -1325,6 +1325,14 @@ window.actaProcAbrevEstado = {
   sancion: 'QUINCE (15) DÍAS DE SUSPENSIÓN DE EMPLEO SIN GOCE DE HABERES'
 };
 
+window.incomparecenciaEstado = {
+  fechaNotificacion: '28 de julio de 2026',
+  firma1Nombre: 'Hernan Abel Biandin',
+  firma1Jerarquia: 'Comisario Mayor',
+  firma2Nombre: 'Ramon Nazareth Alfonso',
+  firma2Jerarquia: 'Oficial Principal'
+};
+
 /* ==========================================================================
 3. FUNCIONES DE LIMPIEZA, DESTINOS Y MULTI-PERSONAS
    ========================================================================== */
@@ -1984,6 +1992,46 @@ function renderActaProcedimientoAbreviadoA4Content() {
   const headerHtml = `<div style="text-align:center; font-weight:bold; font-size:14pt; text-transform:uppercase; margin-bottom:1.2em;">ACTA DE PROCEDIMIENTO ABREVIADO</div>`;
 
   const texto = `En la localidad de <b>${localidad}</b>, partido de <b>${partido}</b>, provincia de Buenos Aires, República Argentina, en el asiento físico de la <b>${dependencia}</b>, sito en “Campo Care”, calle <b>${direccion}</b>, entre <b>${entre1}</b> y <b>${entre2}</b>, a los <b>${fecha}</b>, siendo las <b>${hora}</b>, el suscripto <b>${instructor}</b> -${cargoInstructor}-, juntamente con el <b>${secretario}</b> -${cargoSecretario}-, quien oficia de testigo de actuaciones, ambos numerarios de la citada dependencia, hacen comparecer a despacho al imputado en autos, <b>${imputado}</b>, de nacionalidad <b>${est.nacionalidad}</b>, estado civil <b>${est.estadoCivil}</b>, de <b>${impEdad}</b> años de edad (fecha de nacimiento <b>${est.fechaNacimiento}</b>), de ocupación <b>${est.ocupacion}</b>, titular del DNI N.° <b>${impDni}</b>, con domicilio real en calle <b>${impDom}</b>, entre <b>${impEC}</b>, localidad de <b>${impLoc}</b>, partido de <b>${impPart}</b>, teléfono de contacto <b>${impCont}</b>, numerario actual de la <b>${impDest}</b>. En el marco de Actuaciones Sumariales Administrativas que se tramitan por expediente GDEBA N° <b>${exp}</b>, donde se digitaliza el primigenio caratulado prima facie “<b>${encuadre}</b>”, en trámite ante el <b>${intervencion}</b>. Del análisis de las constancias obrantes en el expediente se tienen por suficientemente acreditados elementos probatorios que permiten sostener que el imputado habría transgredido con su conducta lo tipificado en los siguientes artículos del Decreto 1050/09 reglamentario de la Ley del Personal 13.982: ${est.articulos} Que al notificarse del auto de imputación dictado en autos y habiendo tomado conocimiento de los derechos que le asisten conforme lo normado por el artículo 289 del Decreto 1050/09, el infractor manifestó su voluntad de acogerse al procedimiento abreviado estipulado en los artículos 245 a 250 del citado texto reglamentario, los cuales se transcriben en su parte pertinente: Artículo 245: “El imputado de una falta administrativa de carácter grave o de competencia originaria de la Auditoría General de Asuntos Internos, podrá solicitar o acogerse a un procedimiento abreviado, acordando con la instrucción el monto de la sanción, la que se establecerá conforme el quantum previsto para la infracción imputada, tomando en consideración los atenuantes y agravantes previstos en esta reglamentación. El acuerdo de procedimiento abreviado importará el carácter de reconocimiento de la existencia de la falta y la participación del sumariado en los hechos, de lo que deberá dejarse expresa constancia. Si la falta imputada fuera de carácter grave, el quantum de la sanción convenida no podrá ser superior a los treinta (30) días de suspensión de empleo. Si lo fuera de competencia específica de la Auditoría General de Asuntos Internos, no podrá superar los cuarenta y cinco (45) días de suspensión de empleo”. Artículo 246: “El procedimiento abreviado podrá ser solicitado por el imputado en cualquier estado del proceso, o en su caso, ofrecido al mismo en oportunidad de recibirle declaración indagatoria administrativa y hasta el cierre de la investigación y elevación con dictamen de sanción para resolver, por el Auditor Sumarial interviniente. En oportunidad de la celebración del acuerdo, el Auditor Sumarial o el instructor policial en su caso, procederá a labrar un acta donde se dejará constancia de la sanción acordada, conforme la solicitud y el ofrecimiento realizados, se elevarán las actuaciones al Auditor General de Asuntos Internos o Comisario General a cargo de cada Policía, según el caso, para que proceda a su homologación. El acuerdo se formalizará en un acta, que deberá ser rubricada por el instructor y el imputado y el defensor en caso que se haya designado”. Artículo 247: “Cuando hubiera varios imputados, el procedimiento abreviado podrá aplicarse en relación a cada uno de ellos y siempre y cuando todos prestaran su conformidad”. Artículo 248: “Para la solicitud u ofrecimiento deberán acreditarse las siguientes condiciones: a) La solicitud de juicio abreviado deberá contener en forma clara, expresa y por escrito, el ofrecimiento del quantum de la sanción a la que el imputado acuerda someterse para la conclusión del sumario. b) El ofrecimiento de juicio abreviado deberá contener en forma clara, expresa y por escrito el encuadre administrativo y propondrá el tipo y el quantum de la sanción a acordar para la finalización del proceso. c) En cualquier caso, el imputado no deberá registrar sanciones firmes por infracciones graves, en los dos (2) años previos a la comisión de la falta que motiva el proceso. Excepcionalmente podrá celebrarse el acuerdo de juicio abreviado por única vez, cuando el imputado registre una sanción anterior firme, menor a los treinta (30) días de suspensión de empleo durante el mismo lapso”. Artículo 249: “La homologación del acuerdo, causa estado y será motivo suficiente para el archivo de las actuaciones. En su caso, se levantará la desafectación de servicio que pesa sobre el imputado. El acuerdo no comprenderá ni resolverá cuestión alguna en relación con el perjuicio patrimonial emergente de la falta administrativa imputada y su reclamo tramitará de manera ordinaria ante los organismos de la Constitución. Si quien deba resolver considera excesiva la sanción acordada, podrá disminuirla hasta el quantum que considere corresponder al caso conforme a derecho”. Artículo 250: “Si la propuesta fuera desestimada, el Auditor General de Asuntos Internos o el Comisario General, según el caso, devolverá las actuaciones al organismo instructor, retrotrayéndose el proceso a la etapa anterior y prosiguiéndose según su estado sin posibilidad de producirse nuevamente. Tal resolución es irrecurrible”. En virtud de lo expuesto, y habiéndose dado cumplimiento a los recaudos exigidos por el artículo 248 del Decreto 1050/09, el suscripto instructor estima que, conforme a los elementos probatorios reunidos, corresponde aplicar al caso una sanción disciplinaria consistente en <b>${est.sancion}</b>. Acto seguido, el <b>${imputado}</b>, deja expresa constancia de que reconoce la existencia de la falta y su participación en los hechos, y presta total conformidad con el encuadre administrativo y la sanción propuesta. No siendo para más y no habiendo otra diligencia que cumplimentar, se labra la presente acta que, previa lectura y ratificación de su contenido, es firmada al pie por todos los intervinientes para debida constancia legal.`;
+
+  return paginateTextContent(headerHtml, texto, 'sangria-cero');
+}
+
+/* --- ACTA DE INCOMPARECENCIA Y DECAIMIENTO DE DERECHO DE DEFENSA --- */
+window.actualizarIncomparecenciaVista = function() {
+  const prevEl = document.getElementById('incomparecencia-live-preview-target');
+  if (prevEl) prevEl.innerHTML = renderIncomparecenciaA4Content();
+};
+
+function renderIncomparecenciaA4Content() {
+  const d = getFormValues();
+  const est = window.incomparecenciaEstado;
+
+  const localidad = d.localidad || 'González Catán';
+  const partido = d.partido || 'La Matanza';
+  const dependencia = (d.dependencia || 'DIR. FUERZA BARRIAL DE APROX. (FBA)').toUpperCase();
+  const direccion = d.direccion || 'San Matias (Ruta Provincial 1001)';
+  const entre1 = d.entre1 || 'Achupallas';
+  const entre2 = d.entre2 || 'B. Llorente';
+  const fecha = d.fechaRecepcion || '06 días del mes de agosto del año 2026';
+  const hora = d.horaHecho || '12.20 horas';
+  const instructor = (d.instructor || 'COMISARIO MAYOR (CDO) HERNAN ABEL BIANDIN').toUpperCase();
+  const cargoInstructor = d.cargoInstructor || 'Subdirector';
+  const secretario = (d.secretario || 'OFICIAL PRINCIPAL (CDO) RAMON NAZARETH ALFONSO').toUpperCase();
+  const cargoSecretario = d.cargoSecretario || 'Jefe Sección Instrucción Sumarial';
+
+  const exp = d.exp || 'EX-2026-00000000- -GDEBA-DDPRYMGEMSGP';
+  const encuadre = (d.encuadre && d.encuadre !== '-sin encuadre administrativo-') ? d.encuadre : (d.caratula || 'LESIONES POR ACCIDENTE');
+  const intervencion = (d.intervencion || 'DEPARTAMENTO DE COORDINACIÓN Y CONTROL DISCIPLINARIO DE LA JEFATURA DE POLICÍA').toUpperCase();
+  const imputado = (d.impNombre || d.cauNombre || 'OFICIAL (E.G.) LEGAJO 432.688, LEONARDO ALAN ROBELLI').toUpperCase();
+  const impDest = (d.impDestino || d.cauDestino || 'DIV. FUERZA BARRIAL DE APROX. II (FBA ALMIRANTE BROWN)').toUpperCase();
+
+  const headerHtml = `<div style="text-align:center; font-weight:bold; font-size:13pt; text-transform:uppercase; margin-bottom:1.2em;">ACTA DE INCOMPARECENCIA Y DECAIMIENTO DE DERECHO DE DEFENSA</div>`;
+
+  const texto = `En la localidad de <b>${localidad}</b>, partido de nombre <b>${partido}</b>, provincia de Buenos Aires, república Argentina, en el asiento físico de la <b>${dependencia}</b>, sita en Predio Municipal denominado “Campo Care”, ubicado en calle <b>${direccion}</b> entre <b>${entre1}</b> y <b>${entre2}</b>, a los <b>${fecha}</b>, siendo las <b>${hora}</b>, el suscripto <b>${instructor}</b> -${cargoInstructor}-, secundado en la oportunidad por el secretario de actuaciones designado <b>${secretario}</b> -${cargoSecretario}-, quien oficiara de testigo de actuaciones conforme el articulo 117 del Código Procesal Penal de la provincia de Buenos Aires, ambos numerarios del elemento policial citado, hallándonos en el asiento de la <b>${dependencia}</b>. En el marco del expediente GDEBA N.º <b>${exp}</b>, en el cual se digitalizan las actuaciones primigenias caratuladas prima facie “<b>${encuadre}</b>”, en trámite ante el <b>${intervencion}</b>; habiéndose vencido el plazo legal establecido en el artículo 288 del Decreto Nº 1050/09 reglamentario de la Ley de Personal Nº 13.982 sin que el imputado, <b>${imputado}</b>, numerario de la <b>${impDest}</b>, haya comparecido ni efectuado presentación de descargo o prueba alguna tras haber sido debidamente notificado del auto de imputación el día <b>${est.fechaNotificacion}</b>, se dispone dejar constancia de su incomparecencia y del decaimiento del derecho de defensa correspondiente. Por lo que no siendo para más el acto se da por finalizado con la previa e íntegra lectura que se da del presente que es firmado al pie por la instrucción para debida constancia.
+    <div style="display:flex; justify-content:space-around; text-align:center; margin-top:3.5em; font-size:10pt; line-height:1.4;">
+      <div>……………………………….<br><b>${est.firma1Nombre}</b><br>${est.firma1Jerarquia}</div>
+      <div>…………………………………..<br><b>${est.firma2Nombre}</b><br>${est.firma2Jerarquia}</div>
+    </div>`;
 
   return paginateTextContent(headerHtml, texto, 'sangria-cero');
 }
@@ -2654,6 +2702,34 @@ function renderDocumentTemplate(tabKey) {
           </div>
         </div>
         <div id="acta-proc-abrev-live-preview-target">${renderActaProcedimientoAbreviadoA4Content()}</div>
+      </div>`;
+
+    case 'tab-incomparecencia_decaimiento':
+      return `<div class="split-preview-layout">
+        <div class="side-form-panel">
+          <div class="side-form-title">⚖️ DATOS INCOMPARECENCIA</div>
+          <div class="sheet-row-single">
+            <label>FECHA NOTIFICACIÓN AUTO IMPUTACIÓN:</label>
+            <input type="text" value="${window.incomparecenciaEstado.fechaNotificacion}" oninput="window.incomparecenciaEstado.fechaNotificacion=this.value; actualizarIncomparecenciaVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>FIRMA IZQUIERDA (NOMBRE):</label>
+            <input type="text" value="${window.incomparecenciaEstado.firma1Nombre}" oninput="window.incomparecenciaEstado.firma1Nombre=this.value; actualizarIncomparecenciaVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>FIRMA IZQUIERDA (JERARQUÍA):</label>
+            <input type="text" value="${window.incomparecenciaEstado.firma1Jerarquia}" oninput="window.incomparecenciaEstado.firma1Jerarquia=this.value; actualizarIncomparecenciaVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>FIRMA DERECHA (NOMBRE):</label>
+            <input type="text" value="${window.incomparecenciaEstado.firma2Nombre}" oninput="window.incomparecenciaEstado.firma2Nombre=this.value; actualizarIncomparecenciaVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>FIRMA DERECHA (JERARQUÍA):</label>
+            <input type="text" value="${window.incomparecenciaEstado.firma2Jerarquia}" oninput="window.incomparecenciaEstado.firma2Jerarquia=this.value; actualizarIncomparecenciaVista();">
+          </div>
+        </div>
+        <div id="incomparecencia-live-preview-target">${renderIncomparecenciaA4Content()}</div>
       </div>`;
 
     case 'tab-star_historial_avl':
