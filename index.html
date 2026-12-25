@@ -21,7 +21,6 @@
   --sidebar-width: 320px;
 }
 
-
 * {
   box-sizing: border-box !important;
   font-family: 'Segoe UI', Arial, sans-serif !important;
@@ -582,20 +581,6 @@ body {
   outline: none;
 }
 
-.input-cfyp-dotted {
-  flex: 1;
-  border: none;
-  border-bottom: 1px dotted #000;
-  background: transparent;
-  padding-left: 4px;
-  font-size: 9.5pt;
-  outline: none;
-}
-.input-cfyp-dotted:focus {
-  background-color: #f8fafc;
-  border-bottom: 1px solid #0284c7;
-}
-
 .cell-option-x {
   cursor: pointer;
   user-select: none;
@@ -784,7 +769,7 @@ body {
   .a4-page.odd-page { padding: 5cm 1.5cm 2.5cm 4cm !important; }
   .a4-page.even-page { padding: 5cm 4cm 2.5cm 1.5cm !important; }
 
-  .input-folio, .input-cfyp-dotted, .inline-input-auto {
+  .input-folio, .inline-input-auto {
     border: none !important;
     background: transparent !important;
   }
@@ -1332,6 +1317,115 @@ window.incomparecenciaEstado = {
   firma2Nombre: 'Ramon Nazareth Alfonso',
   firma2Jerarquia: 'Oficial Principal'
 };
+
+/* ==========================================================================
+   BLOQUE INDEPENDIENTE: RESUELVO DE DEFENSA (ESTADO Y CONTROL MANUAL)
+   ========================================================================== */
+window.resuelvoDefensaEstado = {
+  correspondeRef: 'EX-2024-31209672-GDEBA-DDRYMGEMSGP (21100-074617/2025/ 21100-064445/2024, DN148236)',
+  imputado: 'Oficial Ayudante (Cdo.) Legajo 200.032, GARCÍA, Claudia Gabriela',
+  letrado: 'Dr. Juan Pablo Barroso',
+  domicilioLegal: 'calle 6 N° 1.190, Piso 6°, Dpto. "A" de la ciudad de La Plata',
+  domicilioDigital: 'CUIT 20-24690173-3',
+  expedientesVinculados: 'EX-2024-31209672-GDEBA-DDRYMGEMSGP, en el que se encuentran digitalizados los expedientes 21100-074617/2025 y 21100-064445/2024, DN148236',
+  encuadreNormativo: 'faltas graves previstas en el artículo 190, inciso “c”, del Decreto Reglamentario N° 1050/09 de la Ley N° 13.982, con adecuación típica en los arts. 193, incs. "d" y "h"; 204, incs. "c" y "d"; y 207, incs. "b" y "n" del citado texto reglamentario; art. 11, incs. "a" y "o" de la Ley N° 13.982; Res. N.U. 34/169 (Código de Conducta para Funcionarios Encargados de Hacer Cumplir la Ley); arts. 1.1 y 11 de la Convención Americana sobre Derechos Humanos (CADH); arts. 1, 5 y 7 de la Declaración Universal de Derechos Humanos (DUDH); y arts. 2, inc. "b"; 3; 4; 5, inc. 2; y 6, incs. "b" y "c" de la Ley N° 26.485',
+  lugarFechaPie: 'DIR. FUERZA BARRIAL DE APROX. (FBA), 28 de septiembre de 2026.',
+  considerandos: [
+    'Que la defensa ha presentado en tiempo y forma su escrito de descargo, articulando sus planteos dentro de los parámetros formales exigidos por la normativa vigente, pese a no haber constancia fehaciente de hacer sido entregado el libelo defensivo en su actual destino en los plazos perentorios otorgados por la reglamentación vigente de esta policía de la provincia de Buenos Aires.',
+    'Que, en su presentación, la encausada pretende deslindar su responsabilidad administrativa argumentando escasa experiencia, falta de capacitación y su baja jerarquía. Señala haber ingresado a la institución policial en el año 2014 y ostentar la jerarquía de Oficial Ayudante del subescalafón Comando. Asimismo, califica la denuncia incoada como un acto de "venganza" o "ánimo revanchista" por parte de ciertos efectivos que usufructúan la gratuitidad de la vía administrativa. Afirma, además, que la conducción del elemento se encontraba únicamente a cargo de la titular (Comisario Inspector KOSENKOWSKI, Claudia) y de la imputada, atribuyéndose el manejo de una fuerza operativa de 980 efectivos.',
+    'Que tales afirmaciones resultan inexactas a la luz de las constancias documentales obrantes en autos. En efecto, surge del registro RP21.100 correspondiente a los meses de julio y agosto de 2024 -período en el cual la encausada se desempeñó como Subjefa del elemento- que la fuerza efectiva ascendía a 340 efectivos en julio y a 317 en agosto. Dicho personal, además, se distribuía en tres turnos de servicio, promediando una operatividad diaria aproximada de 100 efectivos para los despliegues territoriales asignados al distrito. Respecto de la invocada falta de capacitación. No consta en el expediente vertido que la imputada haya solicitado oportunamente a la Jefatura de la División Fuerza Barrial de Aproximación V (FBA La Plata) el relevo de su cargo o función por alegada incapacidad para la conducción del personal a su mando.',
+    'Que la defensa alega asimismo que, en función de su cargo de Segunda Jefa y su jerarquía de Oficial Subalterno, carecía de la facultad legal (art. 55 del Decreto N° 1050/09) para otorgar o denegar licencias y permisos especiales, siendo dicha potestad exclusiva de la titular de la dependencia. Al respecto, si bien el otorgamiento formal de licencias es atribución reservada a la Jefatura de la División FBA V, en la organización jerarquizada de la institución el personal subordinado debe transitar diversos estamentos de control siendo la sumariada el último escalón de este filtro antes de llegar a la Jefatura de la División. En dicha cadena, la encausada constituía el filtro jerárquico inmediato, con capacidad directa para intervenir e influir en la decisión final de la superioridad. Sin perjuicio de ello, no obran en la pesquisa elementos que acrediten que las licencias en cuestión hayan sido denegadas formalmente por la Jefatura de División.',
+    'Que la imputada tacha las actuaciones de infundadas e intenta desmerecer el material probatorio reunido, alegando que, sobre un total de 980 efectivos -cosa que no es real conforme lo documentado-, la denuncia fue promovida vía correo electrónico por una sola agente y respaldada por seis testimonios. Se refiere concretamente a la denunciante, Oficial (E.G.) MOREL, Romina Paola, y a los testigos Oficial (E.G.) APARICIO, Miguel; Oficial (E.G.) PÉREZ, Fernando Ariel; Oficial (E.G.) CORVALÁN, Victoria Lucrecia; Oficial (E.G.) CARRIZO, Macarena Ayelén; Oficial (E.G.) SALAZAR ODIAGA, Aldana Elizabeth; y Oficial (E.G.) CUELLO, Janet Alejandra. La defensa atribuye dichas declaraciones a resentimientos derivados de sanciones disciplinarias por incumplimientos de servicio o usufructo de licencias médicas, e invoca la "doctrina del fruto del árbol envenenado" para solicitar la nulidad del plexo probatorio y el consecuente sobreseimiento.',
+    'Que la citada doctrina instituye la invalidez procesal de aquellas pruebas obtenidas mediante la vulneración de garantías constitucionales, extendiendo dicha invalidez a todos los elementos probatorios derivados de ella. Sin embargo, tal postulado resulta inaplicable al caso de autos. Las declaraciones testimoniales prestadas por la denunciante y los testigos presenciales fueron brindadas de manera libre, individual y concordante bajo formal juramento de ley (art. 275 del Código Penal), dando cuenta de reiterados episodios de violencia verbal, injurias, abuso de poder, presiones psicológicas y tratos denigrantes contra la dignidad humana y los derechos fundamentales. La coherencia sustancial de dichos relatos impone a esta Instrucción la valoración de sus dichos como ciertos y percibidos de manera directa, no advirtiéndose elementos objetivos de convicción que vicien su veracidad.',
+    'Que, con relación a las medidas de prueba ofrecidas en el punto III.- PRUEBA del escrito defensivo, a saber: Prueba Testimonial: Citación a prestar declaración testimonial de la Comisario Inspector KOSENKOWSKI, Claudia; Oficial (E.G.) MARTIN, Ariana; Oficial (E.G.) ESQUIVEL, Alan; y Oficial (E.G.) CASTRO, Nicolás. Prueba Documental e Informativa: Requerimiento y agregación de los legajos personales digitalizados (antecedentes disciplinarios, licencias y destinos) de la denunciante y de los seis testigos mencionados; Tales diligencias resultan manifiestamente superfluas, sobreabundantes y dilatorias en los términos del artículo 291 del Decreto N° 1050/09. La eventual ausencia de potestad formal para la concesión de licencias no atenúa ni exime de responsabilidad por las conductas de agresión verbal, vejaciones y hostigamiento institucional atribuidas a la sumariada. Del mismo modo, el eventual desconocimiento de la titular de la unidad sobre tales episodios, o las manifestaciones de agentes que no presenciaron los hechos investigados, carecen de idoneidad probatoria para desvirtuar las faltas imputadas. Asimismo, la compulsación de los legajos personales de las víctimas y testigos resulta inconducente respecto del objeto procesal de las presentes actuaciones.',
+    'Que no corresponde hacer lugar al pedido de sobreseimiento formulado, toda vez que obran en el expediente elementos de convicción suficientes e indicios vehementes y concordantes que acreditan la comisión de actos de violencia psicológica e institucional con perspectiva de género (Ley N° 26.485), los cuales afectan gravemente el prestigio de la institución policial y las garantías amparadas por la Constitución Nacional y los Tratados Internacionales con jerarquía constitucional (art. 75, inc. 22, C.N.).'
+  ],
+  resuelvos: [
+    'DECLARAR ADMISIBLE la presentación formal del escrito de descargo efectuado por la Oficial Ayudante (Cdo.) Legajo 200.032, GARCÍA, Claudia Gabriela, con el patrocinio letrado del Dr. Juan Pablo Barroso, por haber sido presentado en tiempo y forma legal, teniéndose por constituidos el domicilio legal y digital consignados, pese a no haber constancia fehaciente de hacer sido entregado el libelo defensivo en su actual destino en los plazos perentorios otorgados por la reglamentación vigente de esta policía de la provincia de Buenos Aires.',
+    'NO HACER LUGAR al pedido de sobreseimiento interpuesto por la defensa, en virtud de la consistencia probatoria del Auto de Imputación Administrativa y la concurrencia de elementos de prueba plurales y concordantes que acreditan la existencia de tratos inhumanos, degradantes y violencia psicológica e institucional (Ley N° 26.485).',
+    'DESESTIMAR LAS MEDIDAS DE PRUEBA solicitadas por la defensa (declaraciones testimoniales de la Comisario Inspector KOSENKOWSKI, Claudia, Oficial MARTIN, Ariana, Oficial ESQUIVEL, Alan y Oficial CASTRO, Nicolás; e informe sobre legajos personales del personal denunciante y testigo), por resultar manifiestamente superfluas, sobreabundantes e inconducentes (art. 291 del Decreto N° 1050/09), atento a las razones expuestas en los considerandos del presente acto administrativo.',
+    'NOTIFICAR formalmente el presente acto administrativo a la imputada y a su letrado patrocinante.'
+  ]
+};
+
+function actualizarResuelvoDefensaVista() {
+  const prevEl = document.getElementById('resuelvo-defensa-live-preview-target');
+  if (prevEl) prevEl.innerHTML = renderResuelvoDefensaA4Content();
+}
+
+function renderResuelvoDefensaListaControl(seccion) {
+  const lista = window.resuelvoDefensaEstado[seccion];
+  const etiqueta = seccion === 'considerandos' ? 'Considerando' : 'Resuelvo';
+  return lista.map((txt, idx) => `
+    <div class="item-parrafo-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; font-weight:bold; color:#0369a1;">
+        <span>${etiqueta} #${idx + 1}</span>
+        <button class="btn-del-row" onclick="quitarParrafoResuelvoDefensa('${seccion}', ${idx})" title="Suprimir párrafo">✕</button>
+      </div>
+      <textarea rows="3" oninput="editarParrafoResuelvoDefensa('${seccion}', ${idx}, this.value)" style="width:100%; padding:4px 6px; font-size:0.78rem;">${txt}</textarea>
+    </div>
+  `).join('');
+}
+
+window.agregarParrafoResuelvoDefensa = function(seccion) {
+  const base = seccion === 'considerandos' ? 'Que ' : '';
+  window.resuelvoDefensaEstado[seccion].push(base);
+  const listEl = document.getElementById(`rd-${seccion}-list`);
+  if (listEl) listEl.innerHTML = renderResuelvoDefensaListaControl(seccion);
+  actualizarResuelvoDefensaVista();
+};
+
+window.quitarParrafoResuelvoDefensa = function(seccion, idx) {
+  window.resuelvoDefensaEstado[seccion].splice(idx, 1);
+  const listEl = document.getElementById(`rd-${seccion}-list`);
+  if (listEl) listEl.innerHTML = renderResuelvoDefensaListaControl(seccion);
+  actualizarResuelvoDefensaVista();
+};
+
+window.editarParrafoResuelvoDefensa = function(seccion, idx, valor) {
+  if (window.resuelvoDefensaEstado[seccion][idx] !== undefined) {
+    window.resuelvoDefensaEstado[seccion][idx] = valor;
+    actualizarResuelvoDefensaVista();
+  }
+};
+
+function renderResuelvoDefensaA4Content() {
+  const d = getFormValues();
+  const est = window.resuelvoDefensaEstado;
+  const imputado = est.imputado || (d.impNombre || d.cauNombre || '').toUpperCase();
+  const expRef = d.exp && d.exp.trim() ? `${d.exp} (${d.caratula || ''})` : est.correspondeRef;
+  const intervencion = (d.intervencion || 'DEPARTAMENTO DE COORDINACION Y CONTROL DISCIPLINARIO DE LA JEFATURA DE POLICIA').toUpperCase();
+  const pieLugarFecha = (d.dependencia && d.fechaRecepcion)
+    ? `${d.dependencia.toUpperCase()}, ${d.fechaRecepcion}.`
+    : est.lugarFechaPie;
+
+  const headerHtml = `
+    <div style="text-align:right; font-weight:bold; font-size:9.5pt; margin-bottom:0.8em;">Corresponde a ${expRef}</div>
+    <div style="text-align:center; font-weight:bold; font-size:13.5pt; text-transform:uppercase; margin-bottom:1em;">RESOLUCIÓN DE ESCRITO DE DEFENSA</div>
+  `;
+
+  const considerandosHtml = est.considerandos
+    .filter(t => t.trim())
+    .map(t => `<p class="sangria-estandar" style="margin-bottom:0.65em;">${t}</p>`)
+    .join('');
+
+  const resuelvosHtml = est.resuelvos
+    .filter(t => t.trim())
+    .map(t => `<p class="sangria-estandar" style="margin-bottom:0.65em;">${t}</p>`)
+    .join('');
+
+  const cuerpoHtml = `
+    <p class="sangria-estandar"><b>VISTO:</b> El escrito de descargo e interposición de defensas presentado por la <b>${imputado}</b>, con el patrocinio letrado del <b>${est.letrado}</b>, habiendo constituido domicilio legal en <b>${est.domicilioLegal}</b> y domicilio digital en el <b>${est.domicilioDigital}</b>; en el marco de las presentes Actuaciones Sumariales Administrativas tramitadas por Expediente Electrónico N° <b>${est.expedientesVinculados}</b>, instruidas por la presunta comisión de ${est.encuadreNormativo}, con la intervención de la <b>${intervencion}</b>, y;</p>
+    <p class="sangria-cero" style="font-weight:bold; margin-top:0.8em; margin-bottom:0.4em;">CONSIDERANDO:</p>
+    ${considerandosHtml}
+    <p class="sangria-cero" style="font-weight:bold; margin-top:0.8em; margin-bottom:0.5em;">Por ello;</p>
+    <p class="sangria-cero" style="font-weight:bold; margin-bottom:0.4em;">RESUELVO:</p>
+    ${resuelvosHtml}
+    <p class="sangria-cero" style="font-weight:bold; margin-top:1.4em;">${pieLugarFecha}</p>
+  `;
+
+  return paginateTextContent(headerHtml, cuerpoHtml, 'sangria-cero');
+}
 
 /* ==========================================================================
 3. FUNCIONES DE LIMPIEZA, DESTINOS Y MULTI-PERSONAS
@@ -1991,7 +2085,7 @@ function renderActaProcedimientoAbreviadoA4Content() {
 
   const headerHtml = `<div style="text-align:center; font-weight:bold; font-size:14pt; text-transform:uppercase; margin-bottom:1.2em;">ACTA DE PROCEDIMIENTO ABREVIADO</div>`;
 
-  const texto = `En la localidad de <b>${localidad}</b>, partido de <b>${partido}</b>, provincia de Buenos Aires, República Argentina, en el asiento físico de la <b>${dependencia}</b>, sito en “Campo Care”, calle <b>${direccion}</b>, entre <b>${entre1}</b> y <b>${entre2}</b>, a los <b>${fecha}</b>, siendo las <b>${hora}</b>, el suscripto <b>${instructor}</b> -${cargoInstructor}-, juntamente con el <b>${secretario}</b> -${cargoSecretario}-, quien oficia de testigo de actuaciones, ambos numerarios de la citada dependencia, hacen comparecer a despacho al imputado en autos, <b>${imputado}</b>, de nacionalidad <b>${est.nacionalidad}</b>, estado civil <b>${est.estadoCivil}</b>, de <b>${impEdad}</b> años de edad (fecha de nacimiento <b>${est.fechaNacimiento}</b>), de ocupación <b>${est.ocupacion}</b>, titular del DNI N.° <b>${impDni}</b>, con domicilio real en calle <b>${impDom}</b>, entre <b>${impEC}</b>, localidad de <b>${impLoc}</b>, partido de <b>${impPart}</b>, teléfono de contacto <b>${impCont}</b>, numerario actual de la <b>${impDest}</b>. En el marco de Actuaciones Sumariales Administrativas que se tramitan por expediente GDEBA N° <b>${exp}</b>, donde se digitaliza el primigenio caratulado prima facie “<b>${encuadre}</b>”, en trámite ante el <b>${intervencion}</b>. Del análisis de las constancias obrantes en el expediente se tienen por suficientemente acreditados elementos probatorios que permiten sostener que el imputado habría transgredido con su conducta lo tipificado en los siguientes artículos del Decreto 1050/09 reglamentario de la Ley del Personal 13.982: ${est.articulos} Que al notificarse del auto de imputación dictado en autos y habiendo tomado conocimiento de los derechos que le asisten conforme lo normado por el artículo 289 del Decreto 1050/09, el infractor manifestó su voluntad de acogerse al procedimiento abreviado estipulado en los artículos 245 a 250 del citado texto reglamentario, los cuales se transcriben en su parte pertinente: Artículo 245: “El imputado de una falta administrativa de carácter grave o de competencia originaria de la Auditoría General de Asuntos Internos, podrá solicitar o acogerse a un procedimiento abreviado, acordando con la instrucción el monto de la sanción, la que se establecerá conforme el quantum previsto para la infracción imputada, tomando en consideración los atenuantes y agravantes previstos en esta reglamentación. El acuerdo de procedimiento abreviado importará el carácter de reconocimiento de la existencia de la falta y la participación del sumariado en los hechos, de lo que deberá dejarse expresa constancia. Si la falta imputada fuera de carácter grave, el quantum de la sanción convenida no podrá ser superior a los treinta (30) días de suspensión de empleo. Si lo fuera de competencia específica de la Auditoría General de Asuntos Internos, no podrá superar los cuarenta y cinco (45) días de suspensión de empleo”. Artículo 246: “El procedimiento abreviado podrá ser solicitado por el imputado en cualquier estado del proceso, o en su caso, ofrecido al mismo en oportunidad de recibirle declaración indagatoria administrativa y hasta el cierre de la investigación y elevación con dictamen de sanción para resolver, por el Auditor Sumarial interviniente. En oportunidad de la celebración del acuerdo, el Auditor Sumarial o el instructor policial en su caso, procederá a labrar un acta donde se dejará constancia de la sanción acordada, conforme la solicitud y el ofrecimiento realizados, se elevarán las actuaciones al Auditor General de Asuntos Internos o Comisario General a cargo de cada Policía, según el caso, para que proceda a su homologación. El acuerdo se formalizará en un acta, que deberá ser rubricada por el instructor y el imputado y el defensor en caso que se haya designado”. Artículo 247: “Cuando hubiera varios imputados, el procedimiento abreviado podrá aplicarse en relación a cada uno de ellos y siempre y cuando todos prestaran su conformidad”. Artículo 248: “Para la solicitud u ofrecimiento deberán acreditarse las siguientes condiciones: a) La solicitud de juicio abreviado deberá contener en forma clara, expresa y por escrito, el ofrecimiento del quantum de la sanción a la que el imputado acuerda someterse para la conclusión del sumario. b) El ofrecimiento de juicio abreviado deberá contener en forma clara, expresa y por escrito el encuadre administrativo y propondrá el tipo y el quantum de la sanción a acordar para la finalización del proceso. c) En cualquier caso, el imputado no deberá registrar sanciones firmes por infracciones graves, en los dos (2) años previos a la comisión de la falta que motiva el proceso. Excepcionalmente podrá celebrarse el acuerdo de juicio abreviado por única vez, cuando el imputado registre una sanción anterior firme, menor a los treinta (30) días de suspensión de empleo durante el mismo lapso”. Artículo 249: “La homologación del acuerdo, causa estado y será motivo suficiente para el archivo de las actuaciones. En su caso, se levantará la desafectación de servicio que pesa sobre el imputado. El acuerdo no comprenderá ni resolverá cuestión alguna en relación con el perjuicio patrimonial emergente de la falta administrativa imputada y su reclamo tramitará de manera ordinaria ante los organismos de la Constitución. Si quien deba resolver considera excesiva la sanción acordada, podrá disminuirla hasta el quantum que considere corresponder al caso conforme a derecho”. Artículo 250: “Si la propuesta fuera desestimada, el Auditor General de Asuntos Internos o el Comisario General, según el caso, devolverá las actuaciones al organismo instructor, retrotrayéndose el proceso a la etapa anterior y prosiguiéndose según su estado sin posibilidad de producirse nuevamente. Tal resolución es irrecurrible”. En virtud de lo expuesto, y habiéndose dado cumplimiento a los recaudos exigidos por el artículo 248 del Decreto 1050/09, el suscripto instructor estima que, conforme a los elementos probatorios reunidos, corresponde aplicar al caso una sanción disciplinaria consistente en <b>${est.sancion}</b>. Acto seguido, el <b>${imputado}</b>, deja expresa constancia de que reconoce la existencia de la falta y su participación en los hechos, y presta total conformidad con el encuadre administrativo y la sanción propuesta. No siendo para más y no habiendo otra diligencia que cumplimentar, se labra la presente acta que, previa lectura y ratificación de su contenido, es firmada al pie por todos los intervinientes para debida constancia legal.`;
+  const texto = `En la localidad de <b>${localidad}</b>, partido de <b>${partido}</b>, provincia de Buenos Aires, República Argentina, en el asiento físico de la <b>${dependencia}</b>, sito en “Campo Care”, calle <b>${direccion}</b>, entre <b>${entre1}</b> y <b>${entre2}</b>, a los <b>${fecha}</b>, siendo las <b>${hora}</b>, el suscripto <b>${instructor}</b> -${cargoInstructor}-, juntamente con el <b>${secretario}</b> -${cargoSecretario}-, quien oficia de testigo de actuaciones, ambos numerarios de la citada dependencia, hacen comparecer a despacho al imputado en autos, <b>${imputado}</b>, de nacionalidad <b>${est.nacionalidad}</b>, estado civil <b>${est.estadoCivil}</b>, de <b>${impEdad}</b> años de edad (fecha de nacimiento <b>${est.fechaNacimiento}</b>), de ocupación <b>${est.ocupacion}</b>, titular del DNI N.° <b>${impDni}</b>, con domicilio real en calle <b>${impDom}</b>, entre <b>${impEC}</b>, localidad de <b>${impLoc}</b>, partido de <b>${impPart}</b>, teléfono de contacto <b>${impCont}</b>, numerario actual de la <b>${impDest}</b>. En el marco de Actuaciones Sumariales Administrativas que se tramitan por expediente GDEBA N° <b>${exp}</b>, donde se digitaliza el primigenio caratulado prima facie “<b>${encuadre}</b>”, en trámite ante el <b>${intervencion}</b>. Del análisis de las constancias obrantes en el expediente se tienen por suficientemente acreditados elementos probatorios que permiten sostener que el imputado habría transgredido con su conducta lo tipificado en los siguientes artículos del Decreto 1050/09 reglamentario de la Ley del Personal 13982: ${est.articulos} Que al notificarse del auto de imputación dictado en autos y habiendo tomado conocimiento de los derechos que le asisten conforme lo normado por el artículo 289 del Decreto 1050/09, el infractor manifestó su voluntad de acogerse al procedimiento abreviado estipulado en los artículos 245 a 250 del citado texto reglamentario, los cuales se transcriben en su parte pertinente: Artículo 245: “El imputado de una falta administrativa de carácter grave o de competencia originaria de la Auditoría General de Asuntos Internos, podrá solicitar o acogerse a un procedimiento abreviado, acordando con la instrucción el monto de la sanción, la que se establecerá conforme el quantum previsto para la infracción imputada, tomando en consideración los atenuantes y agravantes previstos en esta reglamentación. El acuerdo de procedimiento abreviado importará el carácter de reconocimiento de la existencia de la falta y la participación del sumariado en los hechos, de lo que deberá dejarse expresa constancia. Si la falta imputada fuera de carácter grave, el quantum de la sanción convenida no podrá ser superior a los treinta (30) días de suspensión de empleo. Si lo fuera de competencia específica de la Auditoría General de Asuntos Internos, no podrá superar los cuarenta y cinco (45) días de suspensión de empleo”. Artículo 246: “El procedimiento abreviado podrá ser solicitado por el imputado en cualquier estado del proceso, o en su caso, ofrecido al mismo en oportunidad de recibirle declaración indagatoria administrativa y hasta el cierre de la investigación y elevación con dictamen de sanción para resolver, por el Auditor Sumarial interviniente. En oportunidad de la celebración del acuerdo, el Auditor Sumarial o el instructor policial en su caso, procederá a labrar un acta donde se dejará constancia de la sanción acordada, conforme la solicitud y el ofrecimiento realizados, se elevarán las actuaciones al Auditor General de Asuntos Internos o Comisario General a cargo de cada Policía, según el caso, para que proceda a su homologación. El acuerdo se formalizará en un acta, que deberá ser rubricada por el instructor y el imputado y el defensor en caso que se haya designado”. Artículo 247: “Cuando hubiera varios imputados, el procedimiento abreviado podrá aplicarse en relación a cada uno de ellos y siempre y cuando todos prestaran su conformidad”. Artículo 248: “Para la solicitud u ofrecimiento deberán acreditarse las siguientes condiciones: a) La solicitud de juicio abreviado deberá contener en forma clara, expresa y por escrito, el ofrecimiento del quantum de la sanción a la que el imputado acuerda someterse para la conclusión del sumario. b) El ofrecimiento de juicio abreviado deberá contener en forma clara, expresa y por escrito el encuadre administrativo y propondrá el tipo y el quantum de la sanción a acordar para la finalización del proceso. c) En cualquier caso, el imputado no deberá registrar sanciones firmes por infracciones graves, en los dos (2) años previos a la comisión de la falta que motiva el proceso. Excepcionalmente podrá celebrarse el acuerdo de juicio abreviado por única vez, cuando el imputado registre una sanción anterior firme, menor a los treinta (30) días de suspensión de empleo durante el mismo lapso”. Artículo 249: “La homologación del acuerdo, causa estado y será motivo suficiente para el archivo de las actuaciones. En su caso, se levantará la desafectación de servicio que pesa sobre el imputado. El acuerdo no comprenderá ni resolverá cuestión alguna en relación con el perjuicio patrimonial emergente de la falta administrativa imputada y su reclamo tramitará de manera ordinaria ante los organismos de la Constitución. Si quien deba resolver considera excesiva la sanción acordada, podrá disminuirla hasta el quantum que considere corresponder al caso conforme a derecho”. Artículo 250: “Si la propuesta fuera desestimada, el Auditor General de Asuntos Internos o el Comisario General, según el caso, devolverá las actuaciones al organismo instructor, retrotrayéndose el proceso a la etapa anterior y prosiguiéndose según su estado sin posibilidad de producirse nuevamente. Tal resolución es irrecurrible”. En virtud de lo expuesto, y habiéndose dado cumplimiento a los recaudos exigidos por el artículo 248 del Decreto 1050/09, el suscripto instructor estima que, conforme a los elementos probatorios reunidos, corresponde aplicar al caso una sanción disciplinaria consistente en <b>${est.sancion}</b>. Acto seguido, el <b>${imputado}</b>, deja expresa constancia de que reconoce la existencia de la falta y su participación en los hechos, y presta total conformidad con el encuadre administrativo y la sanción propuesta. No siendo para más y no habiendo otra diligencia que cumplimentar, se labra la presente acta que, previa lectura y ratificación de su contenido, es firmada al pie por todos los intervinientes para debida constancia legal.`;
 
   return paginateTextContent(headerHtml, texto, 'sangria-cero');
 }
@@ -2027,7 +2121,7 @@ function renderIncomparecenciaA4Content() {
 
   const headerHtml = `<div style="text-align:center; font-weight:bold; font-size:13pt; text-transform:uppercase; margin-bottom:1.2em;">ACTA DE INCOMPARECENCIA Y DECAIMIENTO DE DERECHO DE DEFENSA</div>`;
 
-  const texto = `En la localidad de <b>${localidad}</b>, partido de nombre <b>${partido}</b>, provincia de Buenos Aires, república Argentina, en el asiento físico de la <b>${dependencia}</b>, sita en Predio Municipal denominado “Campo Care”, ubicado en calle <b>${direccion}</b> entre <b>${entre1}</b> y <b>${entre2}</b>, a los <b>${fecha}</b>, siendo las <b>${hora}</b>, el suscripto <b>${instructor}</b> -${cargoInstructor}-, secundado en la oportunidad por el secretario de actuaciones designado <b>${secretario}</b> -${cargoSecretario}-, quien oficiara de testigo de actuaciones conforme el articulo 117 del Código Procesal Penal de la provincia de Buenos Aires, ambos numerarios del elemento policial citado, hallándonos en el asiento de la <b>${dependencia}</b>. En el marco del expediente GDEBA N.º <b>${exp}</b>, en el cual se digitalizan las actuaciones primigenias caratuladas prima facie “<b>${encuadre}</b>”, en trámite ante el <b>${intervencion}</b>; habiéndose vencido el plazo legal establecido en el artículo 288 del Decreto Nº 1050/09 reglamentario de la Ley de Personal Nº 13.982 sin que el imputado, <b>${imputado}</b>, numerario de la <b>${impDest}</b>, haya comparecido ni efectuado presentación de descargo o prueba alguna tras haber sido debidamente notificado del auto de imputación el día <b>${est.fechaNotificacion}</b>, se dispone dejar constancia de su incomparecencia y del decaimiento del derecho de defensa correspondiente. Por lo que no siendo para más el acto se da por finalizado con la previa e íntegra lectura que se da del presente que es firmado al pie por la instrucción para debida constancia.
+  const texto = `En la localidad de <b>${localidad}</b>, partido de nombre <b>${partido}</b>, provincia de Buenos Aires, república Argentina, en el asiento físico del <b>${dependencia}</b>, sita en Predio Municipal denominado “Campo Care”, ubicado en calle <b>${direccion}</b> entre <b>${entre1}</b> y <b>${entre2}</b>, a los <b>${fecha}</b>, siendo las <b>${hora}</b>, el suscripto <b>${instructor}</b> -${cargoInstructor}-, secundado en la oportunidad por el secretario de actuaciones designado <b>${secretario}</b> -${cargoSecretario}-, quien oficiara de testigo de actuaciones conforme el articulo 117 del Código Procesal Penal de la provincia de Buenos Aires, ambos numerarios del elemento policial citado, hallándonos en el asiento de la <b>${dependencia}</b>. En el marco del expediente GDEBA N.º <b>${exp}</b>, en el cual se digitalizan las actuaciones primigenias caratuladas prima facie “<b>${encuadre}</b>”, en trámite ante el <b>${intervencion}</b>; habiéndose vencido el plazo legal establecido en el artículo 288 del Decreto Nº 1050/09 reglamentario de la Ley de Personal Nº 13.982 sin que el imputado, <b>${imputado}</b>, numerario de la <b>${impDest}</b>, haya comparecido ni efectuado presentación de descargo o prueba alguna tras haber sido debidamente notificado del auto de imputación el día <b>${est.fechaNotificacion}</b>, se dispone dejar constancia de su incomparecencia y del decaimiento del derecho de defensa correspondiente. Por lo que no siendo para más el acto se da por finalizado con la previa e íntegra lectura que se da del presente que es firmado al pie por la instrucción para debida constancia.
     <div style="display:flex; justify-content:space-around; text-align:center; margin-top:3.5em; font-size:10pt; line-height:1.4;">
       <div>……………………………….<br><b>${est.firma1Nombre}</b><br>${est.firma1Jerarquia}</div>
       <div>…………………………………..<br><b>${est.firma2Nombre}</b><br>${est.firma2Jerarquia}</div>
@@ -2569,6 +2663,54 @@ function renderDocumentTemplate(tabKey) {
   const d = getFormValues();
 
   switch (tabKey) {
+    case 'tab-resuelvo_defensa':
+      return `<div class="split-preview-layout">
+        <div class="side-form-panel">
+          <div class="side-form-title">⚖️ RESOLUCIÓN DE ESCRITO DE DEFENSA</div>
+          <div class="sheet-row-single">
+            <label>IMPUTADO / ENCAUSADA:</label>
+            <input type="text" value="${window.resuelvoDefensaEstado.imputado}" oninput="window.resuelvoDefensaEstado.imputado=this.value; actualizarResuelvoDefensaVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>PATROCINIO LETRADO:</label>
+            <input type="text" value="${window.resuelvoDefensaEstado.letrado}" oninput="window.resuelvoDefensaEstado.letrado=this.value; actualizarResuelvoDefensaVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>DOMICILIO LEGAL:</label>
+            <input type="text" value="${window.resuelvoDefensaEstado.domicilioLegal}" oninput="window.resuelvoDefensaEstado.domicilioLegal=this.value; actualizarResuelvoDefensaVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>DOMICILIO DIGITAL / CUIT:</label>
+            <input type="text" value="${window.resuelvoDefensaEstado.domicilioDigital}" oninput="window.resuelvoDefensaEstado.domicilioDigital=this.value; actualizarResuelvoDefensaVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>EXPEDIENTES VINCULADOS (VISTO):</label>
+            <textarea rows="2" oninput="window.resuelvoDefensaEstado.expedientesVinculados=this.value; actualizarResuelvoDefensaVista();">${window.resuelvoDefensaEstado.expedientesVinculados}</textarea>
+          </div>
+          <div class="sheet-row-single">
+            <label>ENCUADRE NORMATIVO (VISTO):</label>
+            <textarea rows="3" oninput="window.resuelvoDefensaEstado.encuadreNormativo=this.value; actualizarResuelvoDefensaVista();">${window.resuelvoDefensaEstado.encuadreNormativo}</textarea>
+          </div>
+
+          <div class="sheet-row-single">
+            <div class="sheet-row-header">
+              <label>CONSIDERANDO (PÁRRAFOS):</label>
+              <button class="btn-add-custom" onclick="agregarParrafoResuelvoDefensa('considerandos')">➕ Párrafo</button>
+            </div>
+            <div id="rd-considerandos-list">${renderResuelvoDefensaListaControl('considerandos')}</div>
+          </div>
+
+          <div class="sheet-row-single">
+            <div class="sheet-row-header">
+              <label>RESUELVO (PÁRRAFOS):</label>
+              <button class="btn-add-custom" onclick="agregarParrafoResuelvoDefensa('resuelvos')">➕ Párrafo</button>
+            </div>
+            <div id="rd-resuelvos-list">${renderResuelvoDefensaListaControl('resuelvos')}</div>
+          </div>
+        </div>
+        <div id="resuelvo-defensa-live-preview-target">${renderResuelvoDefensaA4Content()}</div>
+      </div>`;
+
     case 'tab-auto_imputacion':
       return `<div class="split-preview-layout">
         <div class="side-form-panel">
@@ -3062,7 +3204,7 @@ function renderDocumentTemplate(tabKey) {
             <input type="text" id="cm_diag" placeholder="Diagnóstico">
             <input type="text" id="cm_inicio" placeholder="Fecha inicio">
             <input type="text" id="cm_fin" placeholder="Fecha fin">
-            <button class="btn-secondary" style="background:#0284c7;" onclick="agregarCarpetaMedica()">➕ Agregar Licencia</button>
+            <button class="btn-secondary" style="background:#0284c7;" onclick="agregarCarpetaMedica()">➕ Agregar Carpeta</button>
             <ul id="carpetas-list-target" style="list-style:none; padding:0; margin:0;"></ul>
           </div>
         </div>
@@ -3071,18 +3213,36 @@ function renderDocumentTemplate(tabKey) {
 
     case 'tab-cierre':
       return renderGenericDocument([`
-        <div style="text-align:right; font-weight:bold; font-size:10pt; margin-bottom:2em;">Corresponde a expediente ${d.caratula}</div>
-        <div class="sangria-cero" style="font-weight:bold; margin-bottom:1.5em; text-transform:uppercase;">${d.dependencia}, a los ${d.fechaRecepcion}</div>
-        <div class="sangria-cero" style="text-indent:3.5cm !important;"><b>VISTO:</b> Lo actuado hasta la fecha y no habiendo otra diligencia que cumplimentar; Por ello,</div>
-        <div class="sangria-cero" style="font-weight:bold; font-size:11pt; margin:1.2em 0;">RESUELVO:</div>
-        <div class="sangria-cero" style="text-indent:3.5cm !important;">Proceder al cierre de las presentes Actuaciones Sumariales Administrativas y remitir a consideración del <b>${(d.intervencion || '').toUpperCase()}</b>.</div>
+        <div style="text-align:right; font-weight:bold; font-size:10pt; margin-bottom:1.5em;">Corresponde a expediente ${d.caratula}</div>
+        <div class="sangria-cero" style="font-weight:bold; margin-bottom:1.2em;">${d.dependencia}, a los ${d.fechaRecepcion}</div>
+        <div class="sangria-estandar" style="margin-bottom:1.2em;">${construirParrafoSumarial("Encontrándose agotadas las diligencias dispuestas en el marco de expediente", ", habiéndose cumplido las medidas ordenadas.", d, { useBold: false })} Por ello;</div>
+        <div style="font-weight:bold; font-size:11pt; margin:1.5em 0;">RESUELVO:</div>
+        <p class="sangria-estandar">Declarar cerradas las actuaciones sumariales administrativas en el estado en que se encuentran.</p>
+        <p class="sangria-estandar">Elevar al superior correspondiente con su debida síntesis y conclusiones.</p>
+        <div style="text-align:center; font-weight:bold; margin-top:2em;">CUMPLA EL ACTUARIO</div>
+      `]);
+
+    case 'tab-auto_elevacion':
+      return renderGenericDocument([`
+        <div style="text-align:right; font-weight:bold; font-size:10pt; margin-bottom:1.5em;">Corresponde a expediente ${d.caratula}</div>
+        <div class="sangria-cero" style="font-weight:bold; margin-bottom:1.2em;">${d.dependencia}, a los ${d.fechaRecepcion}</div>
+        <div class="sangria-estandar" style="margin-bottom:1.2em;">VISTO: Que las presentes actuaciones sumariales administrativas en expediente ${d.exp} se encuentran concluidas en su etapa instructoria.</div>
+        <div class="sangria-estandar" style="margin-bottom:1.2em;">CONSIDERANDO: Que se han practicado las diligencias conducentes al esclarecimiento de los hechos investigados.</div>
+        <div style="font-weight:bold; font-size:11pt; margin:1.5em 0;">RESUELVO:</div>
+        <p class="sangria-estandar">Elevar las presentes actuaciones a <b>${d.intervencion}</b> para su intervención y resolución definitiva.</p>
+      `]);
+
+    case 'tab-acta_not_auto_elevacion':
+      return renderGenericDocument([`
+        <div style="text-align:center; font-weight:bold; font-size:14pt; margin-bottom:1.2em; text-transform:uppercase;">ACTA DE NOTIFICACIÓN DE AUTO DE ELEVACIÓN</div>
+        <p class="sangria-estandar">En la localidad de <b>${d.localidad}</b>, partido de <b>${d.partido}</b>, a los <b>${d.fechaRecepcion}</b>, siendo las <b>${d.horaHecho}</b>, se notifica en legal forma a <b>${d.impNombre || d.cauNombre}</b> del Auto de Elevación dictado en el marco del expediente <b>${d.exp}</b>, haciéndosele entrega de copia certificada y firmando al pie para constancia.</p>
       `]);
 
     case 'tab-sintesis_conclusiones':
       return `<div class="split-preview-layout">
         <div class="side-form-panel">
-          <div class="side-form-title">📝 ELEMENTOS DE PRUEBA</div>
-          <div style="display:flex; gap:8px;">
+          <div class="side-form-title">📑 ELEMENTOS DE PRUEBA (SÍNTESIS)</div>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
             <button class="btn-secondary" style="flex:1; background:#0284c7;" onclick="agregarParrafoSintesis('opcion1')">➕ Opción 1 (Fs.)</button>
             <button class="btn-secondary" style="flex:1; background:#0369a1;" onclick="agregarParrafoSintesis('opcion2')">➕ Opción 2 (Orden)</button>
           </div>
@@ -3092,70 +3252,66 @@ function renderDocumentTemplate(tabKey) {
       </div>`;
 
     default:
-      return renderGenericDocument([`
-        <div style="text-align:right; font-weight:bold; font-size:10pt; margin-bottom:2em;">Corresponde a expediente ${d.caratula}</div>
-        <div class="sangria-cero" style="font-weight:bold; margin-bottom:1.5em; text-transform:uppercase;">${d.dependencia}, a los ${d.fechaRecepcion}</div>
-        <div style="text-align:center; font-weight:bold; font-size:14pt; margin:2em 0; text-transform:uppercase;">DOCUMENTO ADMINISTRATIVO SUMARIAL</div>
-        <div class="sangria-estandar">Documento correspondiente a la solapa seleccionada, tramitado conforme expediente <b>${d.caratula}</b> ante <b>${d.intervencion}</b>.</div>
-      `]);
+      return `<div class="a4-page odd-page">${logoSVG}<p>Seleccione una solapa válida.</p></div>`;
   }
 }
 
 /* ==========================================================================
-8. INICIALIZACIÓN Y EVENTOS DOM
+8. INICIALIZACIÓN Y NAVEGACIÓN
    ========================================================================== */
-document.addEventListener('DOMContentLoaded', () => {
-  const tabs = document.querySelectorAll('.nav-item-sidebar');
+function poblarSelectores() {
+  document.querySelectorAll('.select-dependencia, .select-destino').forEach(sel => {
+    sel.innerHTML = listaDestinos.map(d => `<option value="${d}">${d}</option>`).join('');
+  });
+  document.querySelectorAll('.select-circunstancias').forEach(sel => {
+    sel.innerHTML = listaCircunstanciasColumnaO.map(c => `<option value="${c}">${c || '(Vacío)'}</option>`).join('');
+  });
+}
+
+function initNavigation() {
+  const navItems = document.querySelectorAll('.nav-item-sidebar');
   const viewCarga = document.getElementById('view-carga_datos');
   const viewResto = document.getElementById('view-resto-solapas');
-  const previewTitle = document.getElementById('note-preview-title');
-  const previewContainer = document.getElementById('doc-preview-wrapper-container');
+  const titleEl = document.getElementById('note-preview-title');
+  const containerEl = document.getElementById('doc-preview-wrapper-container');
 
-  document.querySelectorAll('.select-dependencia, .select-destino').forEach(select => {
-    select.innerHTML = listaDestinos.map(item => `<option value="${item}">${item}</option>`).join('');
-  });
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      navItems.forEach(n => n.classList.remove('active'));
+      item.classList.add('active');
+      const tabKey = item.getAttribute('data-tab');
 
-  document.querySelectorAll('.select-circunstancias').forEach(select => {
-    select.innerHTML = listaCircunstanciasColumnaO.map(item => `<option value="${item}">${item}</option>`).join('');
-  });
-
-  viewCarga.addEventListener('input', window.actualizarPreviewEnVivoGlobal);
-  viewCarga.addEventListener('change', window.actualizarPreviewEnVivoGlobal);
-
-  document.querySelectorAll('.sheet-card-header').forEach(header => {
-    header.addEventListener('click', () => header.parentElement.classList.toggle('collapsed'));
-  });
-
-  document.getElementById('btn-expand-all').addEventListener('click', () => {
-    document.querySelectorAll('.sheet-card-block').forEach(b => b.classList.remove('collapsed'));
-  });
-
-  document.getElementById('btn-collapse-all').addEventListener('click', () => {
-    document.querySelectorAll('.sheet-card-block').forEach(b => b.classList.add('collapsed'));
-  });
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', function() {
-      tabs.forEach(t => t.classList.remove('active'));
-      this.classList.add('active');
-      const activeTabKey = this.getAttribute('data-tab');
-
-      if (activeTabKey === 'tab-carga_datos') {
+      if (tabKey === 'tab-carga_datos') {
         viewCarga.classList.add('active-view');
         viewResto.classList.remove('active-view');
       } else {
         viewCarga.classList.remove('active-view');
         viewResto.classList.add('active-view');
-        previewTitle.textContent = `DOCUMENTO GENERADO - ${this.textContent.trim()}`;
-        previewContainer.innerHTML = renderDocumentTemplate(activeTabKey);
-        if (activeTabKey === 'tab-carpetas_medicas') renderListaCarpetasMedicas();
+        titleEl.textContent = `DOCUMENTO GENERADO - ${item.textContent.trim()}`;
+        containerEl.innerHTML = renderDocumentTemplate(tabKey);
       }
     });
   });
 
-  viewCarga.classList.add('active-view');
+  document.getElementById('btn-expand-all')?.addEventListener('click', () => {
+    document.querySelectorAll('.sheet-card-block').forEach(b => b.classList.remove('collapsed'));
+  });
+  document.getElementById('btn-collapse-all')?.addEventListener('click', () => {
+    document.querySelectorAll('.sheet-card-block').forEach(b => b.classList.add('collapsed'));
+  });
+  document.querySelectorAll('.sheet-card-header').forEach(header => {
+    header.addEventListener('click', () => header.parentElement.classList.toggle('collapsed'));
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  poblarSelectores();
+  initNavigation();
+  document.querySelectorAll('#view-carga_datos input, #view-carga_datos select, #view-carga_datos textarea').forEach(el => {
+    el.addEventListener('input', () => window.actualizarPreviewEnVivoGlobal());
+    el.addEventListener('change', () => window.actualizarPreviewEnVivoGlobal());
+  });
 });
 </script>
-
 </body>
 </html>
