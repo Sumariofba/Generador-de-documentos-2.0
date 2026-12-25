@@ -1319,6 +1319,59 @@ window.incomparecenciaEstado = {
 };
 
 /* ==========================================================================
+   BLOQUE INDEPENDIENTE: CIERRE DE ACTUACIONES ADMINISTRATIVAS
+   ========================================================================== */
+window.cierreActuacionesEstado = {
+  fojasLetras: '',
+  fojasNumero: '',
+  remitirA: 'SEÑOR AUDITOR DE LA AUDITORIA GENERAL DE ASUNTOS INTERNOS'
+};
+
+function actualizarCierreActuacionesVista() {
+  const prevEl = document.getElementById('cierre-actuaciones-live-preview-target');
+  if (prevEl) prevEl.innerHTML = renderCierreActuacionesA4Content();
+}
+
+function renderCierreActuacionesA4Content() {
+  const d = getFormValues();
+  const est = window.cierreActuacionesEstado;
+
+  const dependencia = (d.dependencia || 'DIR. FUERZA BARRIAL DE APROX. (F.B.A.)').toUpperCase();
+  const fechaEncabezado = (d.fechaRecepcion || '27 DE AGOSTO DE 2024').toUpperCase();
+  const exp = d.exp || 'EX-2026-00000000-GDEBA- -DDPRYMGEMSGP';
+  const encuadre = (d.encuadre && d.encuadre.trim()) ? d.encuadre.trim() : '-sin encuadre administrativo-';
+  const caratulaTexto = (d.caratula || 'PRESUNTA INFRACION AL DECRETO 1050/09 REGLAMENTARIO DE LA LEY DE PERSONAL 13982').toUpperCase();
+
+  const personaRol = d.cauNombre
+    ? `causante <b>${d.cauNombre}</b>${d.cauDestino ? `, actualmente numerario de la <b>${d.cauDestino}</b>` : ''}`
+    : (d.impNombre
+        ? `imputado <b>${d.impNombre}</b>${d.impDestino ? `, actualmente numerario de la <b>${d.impDestino}</b>` : ''}`
+        : (d.vicNombre
+            ? `víctima <b>${d.vicNombre}</b>${d.vicDestino ? `, actualmente numerario de la <b>${d.vicDestino}</b>` : ''}`
+            : 'causante'));
+
+  const intervencion = (d.intervencion || 'AUDITORÍA GENERAL DE ASUNTOS INTERNOS DEL MINISTERIO DE SEGURIDAD').toUpperCase();
+  const fechaInicio = d.fechaHecho || '12 de septiembre del corriente';
+  const instructor = (d.instructor || 'COMISARIO (CDO.) HERNAN ABEL BIANDIN').toUpperCase();
+  const cargoInstructor = d.cargoInstructor || 'Subdirector';
+
+  const fojasLetrasHtml = est.fojasLetras
+    ? `<b>${est.fojasLetras}</b>`
+    : '____________________';
+  const fojasNumHtml = est.fojasNumero
+    ? `<b>${est.fojasNumero}</b>`
+    : '______';
+  const remitirAHtml = `<b>${(est.remitirA || 'SEÑOR AUDITOR DE LA AUDITORIA GENERAL DE ASUNTOS INTERNOS').toUpperCase()}</b>`;
+
+  return renderGenericDocument([`
+    <div class="sangria-cero" style="font-weight:bold; margin-bottom:1.5em;">${dependencia}, ${fechaEncabezado}.</div>
+    <div class="sangria-estandar" style="margin-bottom:1.2em;"><b>VISTO:</b> Lo actuado hasta la fecha, y no habiendo otra diligencia que cumplimentar a criterio del suscripto en expediente GDEBA <b>${exp}</b>, <b>${encuadre}</b>, donde se digitalizan Actuaciones Sumariales Administrativas en caratulada “<b>${caratulaTexto}</b>”, donde resulta ${personaRol} con intervención de <b>${intervencion}</b>, iniciadas el <b>${fechaInicio}</b>, el suscripto <b>${instructor}</b>, en mis funciones de <b>${cargoInstructor}</b> de la <b>${dependencia}</b>, a párrafo seguidamente;</div>
+    <div class="sangria-cero" style="font-weight:bold; margin-top:1.2em; margin-bottom:0.8em;">RESUELVO:</div>
+    <div class="sangria-estandar">Proceder al cierre de la presente en el cómputo de ${fojasLetrasHtml} (${fojasNumHtml}) fojas utilizadas y remitir a la mayor consideración y posterior resolución del ${remitirAHtml}. Supla la presente de atenta y formal nota de estilo.</div>
+  `]);
+}
+
+/* ==========================================================================
    BLOQUE INDEPENDIENTE: RESUELVO DE DEFENSA (ESTADO Y CONTROL MANUAL)
    ========================================================================== */
 window.resuelvoDefensaEstado = {
@@ -1962,7 +2015,7 @@ window.importarAutoCorridoDesdePestana = function() {
   const dep = (d.dependencia || '').toUpperCase();
   const fecha = (d.fechaRecepcion || '').toUpperCase();
   const exp = d.exp || '';
-  const encuadre = d.encuadre && d.encuadre !== '-sin encuadre administrativo-' ? d.encuadre : 'PRESUNTA INFRACCIÓN DECRETO 1050/09';
+  const encuadre = d.encuadre && d.encuadre !== "-sin encuadre administrativo-" ? d.encuadre : "PRESUNTA INFRACCIÓN DECRETO 1050/09";
   const destImp = (d.impDestino || d.cauDestino || dep).toUpperCase();
   const interv = (d.intervencion || '').toUpperCase();
 
@@ -1998,7 +2051,7 @@ function renderActaNotAutoImputacionA4Content() {
   const hora = d.horaHecho || '10 horas';
   const instructor = (d.instructor || 'COMISARIO (CDO) LEGAJO 123456 ARMANDO PAREDES').toUpperCase();
   const secretario = (d.secretario || 'OFICIAL SUBAYUDANTE (CDO) LEGAJO 123445 RODRIGO MARTIN TRAVERSA').toUpperCase();
-  const encuadre = d.encuadre && d.encuadre !== '-sin encuadre administrativo-' ? d.encuadre : (d.caratula || 'BAJA PATRIMONIAL');
+  const encuadre = d.encuadre && d.encuadre !== "-sin encuadre administrativo-" ? d.encuadre : (d.caratula || 'BAJA PATRIMONIAL');
   const imputado = (d.impNombre || d.cauNombre || 'OFICIAL (E.G.) LEGAJO 123.456 ROLDAN JOSE LUIS').toUpperCase();
   const impEdad = d.impEdad || d.cauEdad || '42';
   const impDni = d.impDni || d.cauDni || '26076407';
@@ -2023,7 +2076,7 @@ window.actualizarStudProcAbrevVista = function() {
 function renderStudProcedimientoAbreviadoA4Content() {
   const d = getFormValues();
   const est = window.studProcAbrevEstado;
-  const encuadreVal = (d.encuadre && d.encuadre !== '-sin encuadre administrativo-') ? d.encuadre : (d.caratula || 'LESIONES POR ACCIDENTE');
+  const encuadreVal = (d.encuadre && d.encuadre !== "-sin encuadre administrativo-") ? d.encuadre : (d.caratula || 'LESIONES POR ACCIDENTE');
   const firmaLinea = '…………………………………….';
   const bloqueFirma = `
     <div style="margin-top:2.5em; margin-left:7cm; line-height:1.5; font-size:10pt;">
@@ -2080,7 +2133,7 @@ function renderActaProcedimientoAbreviadoA4Content() {
   const impDest = d.impDestino || d.cauDestino || 'División Fuerza Barrial de Aproximación XVIII (FBA La Matanza Sur)';
 
   const exp = d.exp || 'EX-2026-00000000- -GDEBA-DDPRYMGEMSGP';
-  const encuadre = (d.encuadre && d.encuadre !== '-sin encuadre administrativo-') ? d.encuadre : (d.caratula || 'LESIONES POR ACCIDENTE');
+  const encuadre = (d.encuadre && d.encuadre !== "-sin encuadre administrativo-") ? d.encuadre : (d.caratula || 'LESIONES POR ACCIDENTE');
   const intervencion = (d.intervencion || 'DEPARTAMENTO DE COORDINACIÓN Y CONTROL DISCIPLINARIO DE LA JEFATURA DE POLICÍA').toUpperCase();
 
   const headerHtml = `<div style="text-align:center; font-weight:bold; font-size:14pt; text-transform:uppercase; margin-bottom:1.2em;">ACTA DE PROCEDIMIENTO ABREVIADO</div>`;
@@ -2114,7 +2167,7 @@ function renderIncomparecenciaA4Content() {
   const cargoSecretario = d.cargoSecretario || 'Jefe Sección Instrucción Sumarial';
 
   const exp = d.exp || 'EX-2026-00000000- -GDEBA-DDPRYMGEMSGP';
-  const encuadre = (d.encuadre && d.encuadre !== '-sin encuadre administrativo-') ? d.encuadre : (d.caratula || 'LESIONES POR ACCIDENTE');
+  const encuadre = (d.encuadre && d.encuadre !== "-sin encuadre administrativo-") ? d.encuadre : (d.caratula || 'LESIONES POR ACCIDENTE');
   const intervencion = (d.intervencion || 'DEPARTAMENTO DE COORDINACIÓN Y CONTROL DISCIPLINARIO DE LA JEFATURA DE POLICÍA').toUpperCase();
   const imputado = (d.impNombre || d.cauNombre || 'OFICIAL (E.G.) LEGAJO 432.688, LEONARDO ALAN ROBELLI').toUpperCase();
   const impDest = (d.impDestino || d.cauDestino || 'DIV. FUERZA BARRIAL DE APROX. II (FBA ALMIRANTE BROWN)').toUpperCase();
@@ -3168,42 +3221,47 @@ function renderDocumentTemplate(tabKey) {
         <div style="border:2px solid #cbd5e1; border-radius:6px; height:175mm; width:100%; overflow:hidden; margin-bottom:1em;">
           <iframe id="f_croquis_map_iframe" width="100%" height="100%" style="border:0;" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
         </div>
-        <div class="sangria-cero" style="font-size:9.5pt;"><b>Lugar:</b> ${d.lugarHecho} ${d.ec1 || d.ec2 ? `entre ${d.ec1} y ${d.ec2}` : ''} | <b>Localidad:</b> ${d.hechoLoc} | <b>Partido:</b> ${d.hechoPartido}</div>
-        <div class="sangria-cero" style="font-size:9.5pt; font-weight:bold;">${d.dependencia}, a los ${d.fechaRecepcion}</div>
+        <div class="sangria-cero" style="font-weight:bold; font-size:9.5pt;">Croquis ilustrativo sin escala de: ${d.lugarHecho} y ${d.ec1}, ${d.hechoLoc}, ${d.hechoPartido}.</div>
       `]);
     }
 
     case 'tab-fotos': {
-      const renderZona = (id, num) => `
-        <div id="zone-${id}" class="foto-dropzone ${window.zonaFotoSeleccionada === id ? 'selected-zone' : ''}" onclick="seleccionarZonaFoto('${id}')" ondragover="handleDragOverFoto(event)" ondragleave="handleDragLeaveFoto(event)" ondrop="handleDropFoto(event,'${id}')">
-          ${window.fotosCargadas[id]
-            ? `<img src="${window.fotosCargadas[id]}" alt="Foto ${num}"><div class="foto-label-tag">VISTA N° ${num}</div>`
-            : `<div class="foto-placeholder-hint">📸 <b>VISTA N° ${num}</b><br>Arrastra, haz clic o presiona <b>Ctrl + V</b>.</div>
-               <input type="file" id="input-${id}" accept="image/*" style="display:none;" onchange="handleFileSelectFoto(event,'${id}')">
-               <button class="btn-secondary btn-foto-upload" style="margin-top:6px; padding:4px 8px; font-size:0.75rem;" onclick="event.stopPropagation(); document.getElementById('input-${id}').click();">📁 Buscar Imagen</button>
-               <div class="foto-label-tag" style="position:absolute; bottom:4px;">VISTA N° ${num}</div>`}
-        </div>`;
-      const pie = `<div class="sangria-cero" style="font-size:9pt;"><b>Lugar del hecho:</b> ${d.lugarHecho} | <b>Localidad:</b> ${d.hechoLoc} | <b>Partido:</b> ${d.hechoPartido}</div><div class="sangria-cero" style="font-size:9pt; font-weight:bold;">${d.dependencia}, a los ${d.fechaRecepcion}</div>`;
+      const zonas = ['foto1', 'foto2', 'foto3', 'foto4'].map((z, i) => {
+        const img = window.fotosCargadas[z];
+        const sel = window.zonaFotoSeleccionada === z ? 'selected-zone' : '';
+        return `
+          <div id="zone-${z}" class="foto-dropzone ${sel}" onclick="seleccionarZonaFoto('${z}'); document.getElementById('file-${z}').click();" ondragover="handleDragOverFoto(event)" ondragleave="handleDragLeaveFoto(event)" ondrop="handleDropFoto(event,'${z}')">
+            <input type="file" id="file-${z}" accept="image/*" style="display:none;" onchange="handleFileSelectFoto(event,'${z}')">
+            ${img ? `<img src="${img}" alt="Foto ${i+1}"><div class="foto-label-tag">VISTA N° ${i+1}</div>` : `<div class="foto-placeholder-hint">📷 Clic, Arrastrar o Pegar (Ctrl+V)<br><b>VISTA N° ${i+1}</b></div>`}
+          </div>
+        `;
+      });
       return renderGenericDocument([
-        `<div style="text-align:center; font-weight:bold; font-size:16pt; margin-bottom:0.5em;">PLACAS FOTOGRÁFICAS DEL LUGAR DEL HECHO</div><div style="display:flex; flex-direction:column; gap:10px; margin-bottom:1cm; flex:1;">${renderZona('foto1',1)}${renderZona('foto2',2)}</div>${pie}`,
-        `<div style="text-align:center; font-weight:bold; font-size:16pt; margin-bottom:0.5em;">PLACAS FOTOGRÁFICAS DEL LUGAR DEL HECHO</div><div style="display:flex; flex-direction:column; gap:10px; margin-bottom:1cm; flex:1;">${renderZona('foto3',3)}${renderZona('foto4',4)}</div>${pie}`
+        `<div style="text-align:center; font-weight:bold; font-size:20pt; margin-bottom:0.5em;">FOTOS DEL LUGAR DEL HECHO</div>
+         <div class="croquis-controls" style="text-align:center; margin-bottom:8px; font-size:0.8rem; color:#475569;">Seleccione una zona y presione <b>Ctrl+V</b> para pegar una captura.</div>
+         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8mm; flex:1;">${zonas[0]}${zonas[1]}${zonas[2]}${zonas[3]}</div>`
       ]);
     }
 
     case 'tab-carpetas_medicas':
       return `<div class="split-preview-layout">
         <div class="side-form-panel">
-          <div class="side-form-title">🏥 OPCIONES DE CARPETAS MÉDICAS</div>
-          <select id="select-modo-carpetas" onchange="actualizarModoCarpetas(this.value)" style="padding:6px;">
-            <option value="noposee" ${window.carpetasMedicasEstado.opcion==='noposee'?'selected':''}>No posee carpetas vinculadas.</option>
-            <option value="carpeta" ${window.carpetasMedicasEstado.opcion==='carpeta'?'selected':''}>Posee carpetas médicas (cargar).</option>
-          </select>
+          <div class="side-form-title">🩺 CARPETAS MÉDICAS</div>
+          <div class="sheet-row-single">
+            <label>CONDICIÓN:</label>
+            <select id="cm_modo_select" onchange="actualizarModoCarpetas(this.value)">
+              <option value="noposee" ${window.carpetasMedicasEstado.opcion==='noposee'?'selected':''}>No posee carpetas vinculadas</option>
+              <option value="carpeta" ${window.carpetasMedicasEstado.opcion==='carpeta'?'selected':''}>Posee carpeta médica</option>
+            </select>
+          </div>
           <div id="carpetas-campos-manuales" style="display:${window.carpetasMedicasEstado.opcion==='carpeta'?'flex':'none'}; flex-direction:column; gap:8px;">
-            <input type="text" id="cm_dias" placeholder="Días (Ej: 30 días)">
-            <input type="text" id="cm_art" placeholder="Art. (Ej: Art. 44 inc. A)">
-            <input type="text" id="cm_diag" placeholder="Diagnóstico">
-            <input type="text" id="cm_inicio" placeholder="Fecha inicio">
-            <input type="text" id="cm_fin" placeholder="Fecha fin">
+            <div class="sheet-row-single"><label>DÍAS:</label><input type="text" id="cm_dias" placeholder="Ej: 15 días"></div>
+            <div class="sheet-row-single"><label>ARTÍCULO:</label><input type="text" id="cm_art" placeholder="Ej: Art. 115 inc. a"></div>
+            <div class="sheet-row-single"><label>DIAGNÓSTICO:</label><input type="text" id="cm_diag" placeholder="Ej: Esguince"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <div class="sheet-row-single"><label>INICIO:</label><input type="text" id="cm_inicio" placeholder="01/04/2026"></div>
+              <div class="sheet-row-single"><label>FIN:</label><input type="text" id="cm_fin" placeholder="15/04/2026"></div>
+            </div>
             <button class="btn-secondary" style="background:#0284c7;" onclick="agregarCarpetaMedica()">➕ Agregar Carpeta</button>
             <ul id="carpetas-list-target" style="list-style:none; padding:0; margin:0;"></ul>
           </div>
@@ -3212,39 +3270,42 @@ function renderDocumentTemplate(tabKey) {
       </div>`;
 
     case 'tab-cierre':
-      return renderGenericDocument([`
-        <div style="text-align:right; font-weight:bold; font-size:10pt; margin-bottom:1.5em;">Corresponde a expediente ${d.caratula}</div>
-        <div class="sangria-cero" style="font-weight:bold; margin-bottom:1.2em;">${d.dependencia}, a los ${d.fechaRecepcion}</div>
-        <div class="sangria-estandar" style="margin-bottom:1.2em;">${construirParrafoSumarial("Encontrándose agotadas las diligencias dispuestas en el marco de expediente", ", habiéndose cumplido las medidas ordenadas.", d, { useBold: false })} Por ello;</div>
-        <div style="font-weight:bold; font-size:11pt; margin:1.5em 0;">RESUELVO:</div>
-        <p class="sangria-estandar">Declarar cerradas las actuaciones sumariales administrativas en el estado en que se encuentran.</p>
-        <p class="sangria-estandar">Elevar al superior correspondiente con su debida síntesis y conclusiones.</p>
-        <div style="text-align:center; font-weight:bold; margin-top:2em;">CUMPLA EL ACTUARIO</div>
-      `]);
+      return `<div class="split-preview-layout">
+        <div class="side-form-panel">
+          <div class="side-form-title">📄 CIERRE DE ACTUACIONES ADMINISTRATIVAS</div>
+          <div class="sheet-row-single">
+            <label>CÓMPUTO DE FOJAS (EN LETRAS):</label>
+            <input type="text" value="${window.cierreActuacionesEstado.fojasLetras}" placeholder="Ej: CUARENTA Y CINCO" oninput="window.cierreActuacionesEstado.fojasLetras=this.value; actualizarCierreActuacionesVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>CÓMPUTO DE FOJAS (EN NÚMERO):</label>
+            <input type="text" value="${window.cierreActuacionesEstado.fojasNumero}" placeholder="Ej: 45" oninput="window.cierreActuacionesEstado.fojasNumero=this.value; actualizarCierreActuacionesVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>REMITIR A CONSIDERACIÓN DE:</label>
+            <select onchange="window.cierreActuacionesEstado.remitirA=this.value; actualizarCierreActuacionesVista();">
+              <option value="SEÑOR AUDITOR DE LA AUDITORIA GENERAL DE ASUNTOS INTERNOS" ${window.cierreActuacionesEstado.remitirA==='SEÑOR AUDITOR DE LA AUDITORIA GENERAL DE ASUNTOS INTERNOS'?'selected':''}>SEÑOR AUDITOR DE LA AUDITORIA GENERAL DE ASUNTOS INTERNOS</option>
+              <option value="SEÑOR COORDINADOR DEL DEPARTAMENTO DE COORDINACION Y CONTROL DISCIPLINARIO" ${window.cierreActuacionesEstado.remitirA==='SEÑOR COORDINADOR DEL DEPARTAMENTO DE COORDINACION Y CONTROL DISCIPLINARIO'?'selected':''}>SEÑOR COORDINADOR DEL DEPARTAMENTO DE COORDINACION Y CONTROL DISCIPLINARIO</option>
+              <option value="SEÑOR DIRECTOR DE LA DIRECCIÓN FUERZA BARRIAL DE APROXIMACIÓN (FBA)" ${window.cierreActuacionesEstado.remitirA==='SEÑOR DIRECTOR DE LA DIRECCIÓN FUERZA BARRIAL DE APROXIMACIÓN (FBA)'?'selected':''}>SEÑOR DIRECTOR DE LA DIRECCIÓN FUERZA BARRIAL DE APROXIMACIÓN (FBA)</option>
+            </select>
+          </div>
+        </div>
+        <div id="cierre-actuaciones-live-preview-target">${renderCierreActuacionesA4Content()}</div>
+      </div>`;
 
     case 'tab-auto_elevacion':
-      return renderGenericDocument([`
-        <div style="text-align:right; font-weight:bold; font-size:10pt; margin-bottom:1.5em;">Corresponde a expediente ${d.caratula}</div>
-        <div class="sangria-cero" style="font-weight:bold; margin-bottom:1.2em;">${d.dependencia}, a los ${d.fechaRecepcion}</div>
-        <div class="sangria-estandar" style="margin-bottom:1.2em;">VISTO: Que las presentes actuaciones sumariales administrativas en expediente ${d.exp} se encuentran concluidas en su etapa instructoria.</div>
-        <div class="sangria-estandar" style="margin-bottom:1.2em;">CONSIDERANDO: Que se han practicado las diligencias conducentes al esclarecimiento de los hechos investigados.</div>
-        <div style="font-weight:bold; font-size:11pt; margin:1.5em 0;">RESUELVO:</div>
-        <p class="sangria-estandar">Elevar las presentes actuaciones a <b>${d.intervencion}</b> para su intervención y resolución definitiva.</p>
-      `]);
+      return renderGenericDocument([`<div style="text-align:center; font-weight:bold; font-size:20pt; margin-bottom:1.5em;">AUTO DE ELEVACIÓN</div><div class="sangria-estandar">${construirParrafoSumarial("En el marco de Actuaciones Sumariales Administrativas", ", elévense las presentes actuaciones a consideración de la superioridad.", d, { useBold: true })}</div>`]);
 
     case 'tab-acta_not_auto_elevacion':
-      return renderGenericDocument([`
-        <div style="text-align:center; font-weight:bold; font-size:14pt; margin-bottom:1.2em; text-transform:uppercase;">ACTA DE NOTIFICACIÓN DE AUTO DE ELEVACIÓN</div>
-        <p class="sangria-estandar">En la localidad de <b>${d.localidad}</b>, partido de <b>${d.partido}</b>, a los <b>${d.fechaRecepcion}</b>, siendo las <b>${d.horaHecho}</b>, se notifica en legal forma a <b>${d.impNombre || d.cauNombre}</b> del Auto de Elevación dictado en el marco del expediente <b>${d.exp}</b>, haciéndosele entrega de copia certificada y firmando al pie para constancia.</p>
-      `]);
+      return renderGenericDocument([`<div style="text-align:center; font-weight:bold; font-size:20pt; margin-bottom:1.5em;">ACTA DE NOTIFICACIÓN DE AUTO DE ELEVACIÓN</div><div class="sangria-estandar">En la fecha se notifica formalmente a <b>${d.impNombre || d.cauNombre}</b> del Auto de Elevación dictado en autos.</div>`]);
 
     case 'tab-sintesis_conclusiones':
       return `<div class="split-preview-layout">
         <div class="side-form-panel">
-          <div class="side-form-title">📑 ELEMENTOS DE PRUEBA (SÍNTESIS)</div>
+          <div class="side-form-title">📑 SÍNTESIS Y CONCLUSIONES</div>
           <div style="display:flex; gap:6px; margin-bottom:8px;">
-            <button class="btn-secondary" style="flex:1; background:#0284c7;" onclick="agregarParrafoSintesis('opcion1')">➕ Opción 1 (Fs.)</button>
-            <button class="btn-secondary" style="flex:1; background:#0369a1;" onclick="agregarParrafoSintesis('opcion2')">➕ Opción 2 (Orden)</button>
+            <button class="btn-secondary" style="background:#0284c7; flex:1;" onclick="agregarParrafoSintesis('opcion1')">➕ Opción 1 (Fs.)</button>
+            <button class="btn-secondary" style="background:#0369a1; flex:1;" onclick="agregarParrafoSintesis('opcion2')">➕ Opción 2 (Orden)</button>
           </div>
           <div id="sintesis-parrafos-list-target">${renderListaControlSintesisHtml()}</div>
         </div>
@@ -3252,65 +3313,60 @@ function renderDocumentTemplate(tabKey) {
       </div>`;
 
     default:
-      return `<div class="a4-page odd-page">${logoSVG}<p>Seleccione una solapa válida.</p></div>`;
+      return renderGenericDocument([`<div style="text-align:center; font-weight:bold; font-size:18pt; margin-bottom:1.5em;">${tabKey.replace('tab-', '').toUpperCase()}</div><div class="sangria-estandar">${construirParrafoSumarial("En el marco de Actuaciones Sumariales Administrativas", ".", d, { useBold: true })}</div>`]);
   }
 }
 
 /* ==========================================================================
-8. INICIALIZACIÓN Y NAVEGACIÓN
+8. INICIALIZACIÓN DE LA APLICACIÓN
    ========================================================================== */
-function poblarSelectores() {
-  document.querySelectorAll('.select-dependencia, .select-destino').forEach(sel => {
-    sel.innerHTML = listaDestinos.map(d => `<option value="${d}">${d}</option>`).join('');
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.select-dependencia').forEach(sel => {
+    sel.innerHTML = listaDestinos.map(o => `<option value="${o}" ${o==="DIR. FUERZA BARRIAL DE APROX. (FBA)"?'selected':''}>${o}</option>`).join('');
+  });
+  document.querySelectorAll('.select-destino').forEach(sel => {
+    sel.innerHTML = listaDestinos.map(o => `<option value="${o}">${o}</option>`).join('');
   });
   document.querySelectorAll('.select-circunstancias').forEach(sel => {
-    sel.innerHTML = listaCircunstanciasColumnaO.map(c => `<option value="${c}">${c || '(Vacío)'}</option>`).join('');
+    sel.innerHTML = listaCircunstanciasColumnaO.map(o => `<option value="${o}">${o}</option>`).join('');
   });
-}
 
-function initNavigation() {
-  const navItems = document.querySelectorAll('.nav-item-sidebar');
+  document.querySelectorAll('.sheet-card-header').forEach(header => {
+    header.addEventListener('click', () => header.parentElement.classList.toggle('collapsed'));
+  });
+  document.getElementById('btn-expand-all')?.addEventListener('click', () => document.querySelectorAll('.sheet-card-block').forEach(c => c.classList.remove('collapsed')));
+  document.getElementById('btn-collapse-all')?.addEventListener('click', () => document.querySelectorAll('.sheet-card-block').forEach(c => c.classList.add('collapsed')));
+
   const viewCarga = document.getElementById('view-carga_datos');
   const viewResto = document.getElementById('view-resto-solapas');
   const titleEl = document.getElementById('note-preview-title');
-  const containerEl = document.getElementById('doc-preview-wrapper-container');
+  const container = document.getElementById('doc-preview-wrapper-container');
 
-  navItems.forEach(item => {
+  document.querySelectorAll('.nav-item-sidebar').forEach(item => {
     item.addEventListener('click', () => {
-      navItems.forEach(n => n.classList.remove('active'));
+      document.querySelectorAll('.nav-item-sidebar').forEach(i => i.classList.remove('active'));
       item.classList.add('active');
       const tabKey = item.getAttribute('data-tab');
-
       if (tabKey === 'tab-carga_datos') {
         viewCarga.classList.add('active-view');
         viewResto.classList.remove('active-view');
       } else {
         viewCarga.classList.remove('active-view');
         viewResto.classList.add('active-view');
-        titleEl.textContent = `DOCUMENTO GENERADO - ${item.textContent.trim()}`;
-        containerEl.innerHTML = renderDocumentTemplate(tabKey);
+        titleEl.textContent = `DOCUMENTO GENERADO - ${item.textContent}`;
+        container.innerHTML = renderDocumentTemplate(tabKey);
+        if (tabKey === 'tab-carpetas_medicas') renderListaCarpetasMedicas();
+        if (tabKey === 'tab-star_valor_arancelario') actualizarValorArancelarioEnVivo();
       }
     });
   });
 
-  document.getElementById('btn-expand-all')?.addEventListener('click', () => {
-    document.querySelectorAll('.sheet-card-block').forEach(b => b.classList.remove('collapsed'));
-  });
-  document.getElementById('btn-collapse-all')?.addEventListener('click', () => {
-    document.querySelectorAll('.sheet-card-block').forEach(b => b.classList.add('collapsed'));
-  });
-  document.querySelectorAll('.sheet-card-header').forEach(header => {
-    header.addEventListener('click', () => header.parentElement.classList.toggle('collapsed'));
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  poblarSelectores();
-  initNavigation();
   document.querySelectorAll('#view-carga_datos input, #view-carga_datos select, #view-carga_datos textarea').forEach(el => {
-    el.addEventListener('input', () => window.actualizarPreviewEnVivoGlobal());
-    el.addEventListener('change', () => window.actualizarPreviewEnVivoGlobal());
+    el.addEventListener('input', window.actualizarPreviewEnVivoGlobal);
+    el.addEventListener('change', window.actualizarPreviewEnVivoGlobal);
   });
+
+  renderListaCarpetasMedicas();
 });
 </script>
 </body>
