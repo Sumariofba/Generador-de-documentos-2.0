@@ -840,7 +840,7 @@ body {
       <li class="nav-item-sidebar" data-tab="tab-auto_elevacion">📄 Auto de elevación</li>
       <li class="nav-item-sidebar" data-tab="tab-acta_not_auto_elevacion">📄 Acta not. Auto de elevación</li>
       <li class="nav-item-sidebar" data-tab="tab-cierre">📄 Dto. Cierre de Actuaciones</li>
-      <li class="nav-item-sidebar" data-tab="tab-sintesis_conclusiones">📄 Síntesis y Conclusiones administrativas</li>
+      <li class="nav-item-sidebar" data-tab="tab-sintesis_conclusiones">📄 Síntesis y Conclusiones</li>
     </ul>
   </div>
 </aside>
@@ -3076,7 +3076,7 @@ function renderDocumentTemplate(tabKey) {
           <thead><tr><th>ASPECTO EVALUADO</th><th style="text-align:center; width:12%;">AMPLIA</th><th style="text-align:center; width:12%;">NORMAL</th><th style="text-align:center; width:12%;">REGULAR</th><th style="text-align:center; width:12%;">MALO</th></tr></thead>
           <tbody>${aspectos.map(([lbl, desc], f) => `<tr><td><b>${lbl}</b><br><span style="font-size:7.8pt;">${desc}</span></td>${[0,1,2,3].map(c => `<td class="cell-option-x" onclick="seleccionarOpcionCFYP(${f},${c})">${window.cfypTablaEstado[f]===c?'X':''}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
-        <div class="sangria-estandar" style="margin-top:1em;">Lo expuesto es todo en cuanto informo a usted.</div>
+        <div class="sangria-estandar" style="margin-top:1em;">Lo expuesto, es todo en cuanto informo a usted.</div>
       `]);
     }
 
