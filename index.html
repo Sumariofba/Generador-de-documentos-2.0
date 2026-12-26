@@ -3330,8 +3330,36 @@ function renderDocumentTemplate(tabKey) {
         <div id="auto-elevacion-live-preview-target">${renderAutoElevacionA4Content()}</div>
       </div>`;
 
-    case 'tab-acta_not_auto_elevacion':
-      return renderGenericDocument([`<div style="text-align:center; font-weight:bold; font-size:20pt; margin-bottom:1.5em;">ACTA DE NOTIFICACIÓN DE AUTO DE ELEVACIÓN</div><div class="sangria-estandar">En la fecha se notifica formalmente a <b>${d.impNombre || d.cauNombre}</b> del Auto de Elevación dictado en autos.</div>`]);
+    case 'tab-acta_not_auto_imputacion':
+      return `<div class="split-preview-layout">
+        <div class="side-form-panel">
+          <div class="side-form-title">⚖️ DATOS ACTA NOT. AUTO IMPUTACIÓN</div>
+          <div class="sheet-row-single">
+            <label>NACIONALIDAD (IMPUTADO):</label>
+            <input type="text" value="${window.actaNotAutoImpEstado.nacionalidad}" oninput="window.actaNotAutoImpEstado.nacionalidad=this.value; actualizarActaNotAutoImpVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>FECHA DE NACIMIENTO:</label>
+            <input type="text" value="${window.actaNotAutoImpEstado.fechaNacimiento}" oninput="window.actaNotAutoImpEstado.fechaNacimiento=this.value; actualizarActaNotAutoImpVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>LUGAR DE NACIMIENTO:</label>
+            <input type="text" value="${window.actaNotAutoImpEstado.lugarNacimiento}" oninput="window.actaNotAutoImpEstado.lugarNacimiento=this.value; actualizarActaNotAutoImpVista();">
+          </div>
+          <div class="sheet-row-single">
+            <label>ESTADO CIVIL:</label>
+            <input type="text" value="${window.actaNotAutoImpEstado.estadoCivil}" oninput="window.actaNotAutoImpEstado.estadoCivil=this.value; actualizarActaNotAutoImpVista();">
+          </div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header">
+              <label>TEXTO AUTO DE IMPUTACIÓN (CORRIDO):</label>
+              <button class="btn-add-custom" onclick="importarAutoCorridoDesdePestana()" title="Copia el Auto de Imputación actual sin puntos y aparte">📥 Traer del Auto</button>
+            </div>
+            <textarea id="anai_texto_auto" rows="8" oninput="window.actaNotAutoImpEstado.textoAutoCorrido=this.value; actualizarActaNotAutoImpVista();">${window.actaNotAutoImpEstado.textoAutoCorrido}</textarea>
+          </div>
+        </div>
+        <div id="acta-not-auto-imp-live-preview-target">${renderActaNotAutoImputacionA4Content()}</div>
+      </div>`;
 
     case 'tab-sintesis_conclusiones':
       return `<div class="split-preview-layout">
