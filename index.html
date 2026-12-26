@@ -3294,7 +3294,41 @@ function renderDocumentTemplate(tabKey) {
       </div>`;
 
     case 'tab-auto_elevacion':
-      return renderGenericDocument([`<div style="text-align:center; font-weight:bold; font-size:20pt; margin-bottom:1.5em;">AUTO DE ELEVACIÓN</div><div class="sangria-estandar">${construirParrafoSumarial("En el marco de Actuaciones Sumariales Administrativas", ", elévense las presentes actuaciones a consideración de la superioridad.", d, { useBold: true })}</div>`]);
+      return `<div class="split-preview-layout">
+        <div class="side-form-panel">
+          <div class="side-form-title">⚖️ EDICIÓN AUTO DE ELEVACIÓN</div>
+
+          <div class="sheet-row-single">
+            <div class="sheet-row-header">
+              <label>CONSIDERANDO (PÁRRAFOS):</label>
+              <button class="btn-add-custom" onclick="agregarParrafoAutoElevacion('considerandos')">➕ Párrafo</button>
+            </div>
+            <div id="ae-considerandos-list">${renderAutoElevacionListaControl('considerandos')}</div>
+          </div>
+
+          <div class="sheet-row-single">
+            <div class="sheet-row-header">
+              <label>ELEMENTOS DE PRUEBA:</label>
+              <button class="btn-add-custom" onclick="agregarParrafoAutoElevacion('pruebas')">➕ Prueba</button>
+            </div>
+            <div id="ae-pruebas-list">${renderAutoElevacionListaControl('pruebas')}</div>
+          </div>
+
+          <div class="sheet-row-single">
+            <label>3 - ATENUANTES Y/O AGRAVANTES:</label>
+            <textarea rows="3" oninput="window.autoElevacionEstado.atenuantes=this.value; actualizarAutoElevacionVista();">${window.autoElevacionEstado.atenuantes}</textarea>
+          </div>
+
+          <div class="sheet-row-single">
+            <div class="sheet-row-header">
+              <label>RESUELVO (PÁRRAFOS):</label>
+              <button class="btn-add-custom" onclick="agregarParrafoAutoElevacion('resuelvos')">➕ Párrafo</button>
+            </div>
+            <div id="ae-resuelvos-list">${renderAutoElevacionListaControl('resuelvos')}</div>
+          </div>
+        </div>
+        <div id="auto-elevacion-live-preview-target">${renderAutoElevacionA4Content()}</div>
+      </div>`;
 
     case 'tab-acta_not_auto_elevacion':
       return renderGenericDocument([`<div style="text-align:center; font-weight:bold; font-size:20pt; margin-bottom:1.5em;">ACTA DE NOTIFICACIÓN DE AUTO DE ELEVACIÓN</div><div class="sangria-estandar">En la fecha se notifica formalmente a <b>${d.impNombre || d.cauNombre}</b> del Auto de Elevación dictado en autos.</div>`]);
