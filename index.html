@@ -3364,18 +3364,44 @@ function renderDocumentTemplate(tabKey) {
     case 'tab-sintesis_conclusiones':
       return `<div class="split-preview-layout">
         <div class="side-form-panel">
-          <div class="side-form-title">📑 SÍNTESIS Y CONCLUSIONES</div>
-          <div style="display:flex; gap:6px; margin-bottom:8px;">
-            <button class="btn-secondary" style="background:#0284c7; flex:1;" onclick="agregarParrafoSintesis('opcion1')">➕ Opción 1 (Fs.)</button>
-            <button class="btn-secondary" style="background:#0369a1; flex:1;" onclick="agregarParrafoSintesis('opcion2')">➕ Opción 2 (Orden)</button>
+          <div class="side-form-title">📝 NOTA DE ELEVACIÓN - SÍNTESIS Y CONCLUSIONES</div>
+          <div class="sheet-row-single">
+            <label>REFERENCIA (REF.:):</label>
+            <select onchange="window.sintesisConclusionesEstado.referencia=this.value; actualizarSintesisSoloPreview();">
+              ${OPCIONES_REF_SINTESIS.map(op => `<option value="${op}" ${window.sintesisConclusionesEstado.referencia === op ? 'selected' : ''}>${op}</option>`).join('')}
+            </select>
           </div>
-          <div id="sintesis-parrafos-list-target">${renderListaControlSintesisHtml()}</div>
+          <div class="sheet-row-single">
+            <label>DESTINATARIO (HTML/LÍNEAS):</label>
+            <textarea rows="3" oninput="window.sintesisConclusionesEstado.destinatario=this.value; actualizarSintesisSoloPreview();">${window.sintesisConclusionesEstado.destinatario}</textarea>
+          </div>
+          <div class="sheet-row-single">
+            <label>SÍNTESIS DEL HECHO:</label>
+            <textarea rows="4" oninput="window.sintesisConclusionesEstado.sintesisHecho=this.value; actualizarSintesisSoloPreview();">${window.sintesisConclusionesEstado.sintesisHecho}</textarea>
+          </div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header">
+              <label>2 - PRUEBA (PÁRRAFOS):</label>
+              <div style="display:flex; gap:4px;">
+                <button class="btn-add-custom" onclick="agregarParrafoSintesis('opcion1')">➕ Fs.</button>
+                <button class="btn-add-custom" onclick="agregarParrafoSintesis('opcion2')">➕ Orden</button>
+              </div>
+            </div>
+            <div id="sintesis-parrafos-list-target">${renderListaControlSintesisHtml()}</div>
+          </div>
+          <div class="sheet-row-single">
+            <div class="sheet-row-header">
+              <label>CONCLUSIONES / RESUELVO:</label>
+              <button class="btn-add-custom" onclick="agregarParrafoResuelvoSintesis()">➕ Párrafo</button>
+            </div>
+            <div id="sintesis-resuelvo-list-target">${renderListaResuelvoSintesisHtml()}</div>
+          </div>
         </div>
         <div id="sintesis-live-preview-target">${renderSintesisConclusionesA4Content()}</div>
       </div>`;
 
     default:
-      return renderGenericDocument([`<div style="text-align:center; font-weight:bold; font-size:18pt; margin-bottom:1.5em;">${tabKey.replace('tab-', '').toUpperCase()}</div><div class="sangria-estandar">${construirParrafoSumarial("En el marco de Actuaciones Sumariales Administrativas", ".", d, { useBold: true })}</div>`]);
+      return renderGenericDocument([`<div class="sangria-cero">Seleccione una solapa válida.</div>`]);
   }
 }
 
